@@ -7,26 +7,27 @@
 <title>2027-BUSAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root {
   --washi: #F6F3EB;
   --washi-deep: #EDE8DC;
   --washi-card: #FAF8F2;
-  --ink: #1E1E1E;
-  --ink-muted: #5E5A52;
+  --ink: #161616;
+  --ink-muted: #5C574F;
   --indigo: #264653;
-  --indigo-soft: rgba(38, 70, 83, 0.08);
+  --indigo-soft: rgba(38, 70, 83, 0.06);
   --vermilion: #B83B2A;
-  --vermilion-soft: rgba(184, 59, 42, 0.1);
+  --vermilion-soft: rgba(184, 59, 42, 0.08);
   --line1: #C85A32;
   --line2: #3B6E52;
   --lrt: #6B5B7B;
-  --rule: rgba(30, 30, 30, 0.16);
-  --rule-strong: rgba(30, 30, 30, 0.72);
-  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Hiragino Mincho ProN", Georgia, serif;
-  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+  --rule: rgba(22, 22, 22, 0.14);
+  --rule-strong: rgba(22, 22, 22, 0.85);
+  --display: "Cormorant Garamond", "Noto Serif TC", Georgia, serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 *, *::before, *::after {
@@ -40,9 +41,9 @@ html {
   color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.72;
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: 62px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -51,19 +52,18 @@ body {
   min-height: 100vh;
   background-color: var(--washi);
   background-image:
-    radial-gradient(rgba(38, 70, 83, 0.03) 1px, transparent 0),
-    radial-gradient(rgba(94, 90, 82, 0.035) 1px, transparent 0),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
-  background-size: 32px 32px, 47px 47px, 240px 240px;
-  background-position: 0 0, 14px 19px, 0 0;
+    radial-gradient(rgba(38, 70, 83, 0.025) 1px, transparent 0),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 36px 36px, 240px 240px;
   color: var(--ink);
 }
 
 a {
-  color: var(--indigo);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(38, 70, 83, 0.35);
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(22, 22, 22, 0.35);
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
@@ -89,15 +89,15 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .paper-sheet {
-  max-width: 1200px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 24px 36px 84px;
+  padding: 20px 40px 96px;
 }
 
 .masthead {
   position: relative;
-  padding-bottom: 18px;
-  border-bottom: 2px solid var(--ink);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule-strong);
 }
 
 .masthead::after {
@@ -106,9 +106,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -6px;
+  bottom: -4px;
   height: 1px;
-  background: var(--rule-strong);
+  background: var(--rule);
 }
 
 .masthead-meta {
@@ -119,8 +119,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap: 8px 16px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
@@ -128,43 +129,39 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 12px;
+  gap: 8px 14px;
 }
 
 .meta-sep {
   display: inline-block;
   width: 3px;
   height: 3px;
-  border-radius: 50%;
   background: var(--vermilion);
-  opacity: 0.7;
 }
 
 .masthead-main {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 20px;
-  padding: 20px 0 12px;
+  gap: 24px;
+  padding: 28px 0 16px;
 }
 
 .masthead-side-left {
   display: flex;
   align-items: center;
-  gap: 14px;
 }
 
 .ear-box {
   writing-mode: vertical-rl;
   text-orientation: upright;
   font-family: var(--serif);
-  font-size: 0.75rem;
-  letter-spacing: 0.28em;
-  color: var(--indigo);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  color: var(--ink-muted);
   border-left: 1px solid var(--rule);
-  border-right: 1px solid var(--rule);
-  padding: 4px 8px;
-  line-height: 1.4;
+  padding-left: 10px;
+  line-height: 1.5;
   user-select: none;
 }
 
@@ -180,34 +177,33 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   max-width: 100%;
 }
 
 .publication-name {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(1.75rem, 4.4vw, 3.5rem);
-  letter-spacing: 0.16em;
-  line-height: 1.15;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.15rem, 5.4vw, 4.4rem);
+  letter-spacing: 0.14em;
+  line-height: 1;
   color: var(--ink);
   white-space: nowrap;
 }
 
 .hanko-seal {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
   transform: rotate(-3deg);
-  filter: drop-shadow(0 1px 1px rgba(184, 59, 42, 0.14));
 }
 
 .publication-tagline {
-  margin-top: 10px;
+  margin-top: 14px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(0.9rem, 1.35vw, 1.06rem);
-  letter-spacing: 0.12em;
+  font-size: clamp(0.88rem, 1.3vw, 1.04rem);
+  letter-spacing: 0.18em;
   color: var(--ink-muted);
 }
 
@@ -219,67 +215,51 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .issue-stamp-box {
   text-align: right;
-  font-family: var(--serif);
+  font-family: var(--display);
   color: var(--ink-muted);
-  border-left: 1px solid var(--rule);
-  padding-left: 16px;
+  border-right: 1px solid var(--rule);
+  padding-right: 14px;
 }
 
 .issue-stamp-num {
-  font-size: 0.92rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--indigo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ink);
 }
 
 .issue-stamp-date {
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
   margin-top: 2px;
 }
 
 .hero-editorial {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 24px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
-  align-items: stretch;
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 36px;
+  padding: 34px 0 32px;
+  border-bottom: 1px solid var(--rule-strong);
+  align-items: end;
 }
 
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.76rem;
-  letter-spacing: 0.2em;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
   color: var(--vermilion);
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.hero-eyebrow::before {
-  content: "";
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--vermilion);
+  margin-bottom: 12px;
 }
 
 .hero-headline {
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
-  font-weight: 900;
-  line-height: 1.32;
-  letter-spacing: 0.04em;
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0.02em;
   color: var(--ink);
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .hero-headline em {
@@ -289,54 +269,53 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .hero-desc {
   color: var(--ink-muted);
-  font-size: 0.92rem;
-  line-height: 1.8;
+  font-size: 0.94rem;
+  line-height: 1.85;
   max-width: 540px;
 }
 
 .trip-pass {
   background: var(--washi-card);
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--indigo);
-  padding: 18px 20px;
+  border: 1px solid var(--rule-strong);
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .trip-pass-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed var(--rule-strong);
-  font-family: var(--serif);
-  font-size: 0.84rem;
-  letter-spacing: 0.14em;
-  color: var(--indigo);
-  font-weight: 700;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-muted);
+  font-weight: 600;
 }
 
 .trip-pass-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 16px;
+  gap: 14px 18px;
 }
 
 .pass-item small {
   display: block;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--vermilion);
   margin-bottom: 2px;
+  font-weight: 600;
 }
 
 .pass-item strong {
   display: block;
-  font-size: 0.9rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .pass-item span {
@@ -346,48 +325,47 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .trip-pass-foot {
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--rule);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
 }
 
 .chapter-shelf-section {
-  padding: 20px 0 24px;
+  padding: 24px 0 28px;
   border-bottom: 1px solid var(--rule);
 }
 
 .chapter-shelf {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
 }
 
 .chapter-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   text-align: left;
   background: var(--washi-card);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--indigo);
-  padding: 12px 14px;
-  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.18s ease;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 18px;
+  transition: background-color 0.2s ease;
 }
 
 .chapter-card:hover {
-  transform: translateY(-2px);
-  border-left-color: var(--vermilion);
-  box-shadow: 0 6px 14px rgba(30, 30, 30, 0.08);
+  background: var(--washi);
 }
 
 .chapter-card.is-active {
-  background: var(--washi);
-  border-color: var(--vermilion);
+  background: var(--ink);
+  color: var(--washi-card);
 }
 
 .chapter-card-top {
@@ -395,35 +373,44 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .chapter-num {
-  font-family: var(--serif);
-  font-size: 0.82rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--vermilion);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+}
+
+.chapter-card.is-active .chapter-num {
+  color: #E88A7C;
 }
 
 .chapter-date {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
   color: var(--ink-muted);
+}
+
+.chapter-card.is-active .chapter-date,
+.chapter-card.is-active .chapter-sub {
+  color: rgba(250, 248, 242, 0.72);
 }
 
 .chapter-title {
   font-family: var(--serif);
-  font-size: 0.94rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--ink);
   line-height: 1.35;
 }
 
 .chapter-sub {
   font-size: 0.75rem;
   color: var(--ink-muted);
-  line-height: 1.45;
-  margin-top: 3px;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 
 .nav-bar {
@@ -446,7 +433,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .day-tabs {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
   flex: 1;
@@ -458,9 +445,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .day-tab {
   white-space: nowrap;
-  padding: 6px 11px;
-  font-size: 0.84rem;
-  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
   border-bottom: 2px solid transparent;
   min-height: 40px;
@@ -485,7 +472,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   place-items: center;
   border: 1px solid var(--rule);
   background: var(--washi-card);
-  color: var(--indigo);
+  color: var(--ink);
   font-size: 0.95rem;
 }
 
@@ -518,29 +505,31 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .section-block {
-  padding: 32px 0 30px;
+  padding: 40px 0 36px;
   border-bottom: 1px solid var(--rule-strong);
 }
 
 .section-head {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  margin-bottom: 18px;
+  gap: 20px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
 }
 
 .section-num {
-  font-family: var(--serif);
-  font-size: 2.35rem;
+  font-family: var(--display);
+  font-size: 3.1rem;
   font-weight: 400;
-  line-height: 1;
+  line-height: 0.9;
   color: var(--vermilion);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .section-title-wrap h2 {
   font-family: var(--serif);
-  font-size: 1.55rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--ink);
@@ -548,25 +537,25 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .section-title-wrap span {
   display: block;
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
   color: var(--ink-muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .day-brief {
   background: var(--washi-card);
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--vermilion);
-  padding: 18px 20px;
-  margin-bottom: 22px;
+  border: 1px solid var(--rule-strong);
+  padding: 20px 22px;
+  margin-bottom: 24px;
   display: grid;
   gap: 14px;
 }
 
 .day-tldr {
-  font-size: 0.94rem;
-  font-weight: 500;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
   color: var(--ink);
   line-height: 1.7;
 }
@@ -576,7 +565,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
-  padding: 10px 12px;
+  padding: 10px 14px;
   background: var(--washi);
   border: 1px solid var(--rule);
 }
@@ -598,11 +587,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .line-dot {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   padding: 1px 7px;
-  border-radius: 2px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
   color: #FAF8F2;
   background: var(--indigo);
   vertical-align: middle;
@@ -618,19 +606,21 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .day-brief-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
 }
 
 .brief-kpi {
   padding: 10px 12px;
   background: var(--washi);
-  border: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
 }
 
 .brief-kpi small {
   display: block;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
   color: var(--vermilion);
   font-weight: 600;
   margin-bottom: 3px;
@@ -650,11 +640,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .pack-pill {
-  font-size: 0.75rem;
-  padding: 3px 9px;
-  border: 1px solid var(--rule-strong);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border: 1px solid var(--rule);
   background: var(--washi);
-  color: var(--ink);
+  color: var(--ink-muted);
 }
 
 .timeline-list {
@@ -665,7 +656,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .tl-item {
   display: grid;
   grid-template-columns: 64px 1fr;
-  gap: 12px;
+  gap: 14px;
   align-items: stretch;
 }
 
@@ -700,7 +691,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 1.5px dashed var(--rule-strong);
+  border: 1px dashed var(--rule-strong);
   background: var(--washi-card);
   display: grid;
   place-items: center;
@@ -733,7 +724,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .tl-card {
   background: var(--washi-card);
   border: 1px solid var(--rule);
-  padding: 13px 16px;
+  padding: 14px 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -741,7 +732,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .tl-item.is-stamped .tl-card {
-  opacity: 0.72;
+  opacity: 0.7;
 }
 
 .tl-card-head {
@@ -760,7 +751,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .tl-title {
   font-family: var(--serif);
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
@@ -787,16 +778,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .tl-map-link {
   flex-shrink: 0;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   text-decoration: none;
-  padding: 2px 8px;
-  border: 1px solid var(--rule);
+  padding: 2px 9px;
+  border: 1px solid var(--rule-strong);
   background: var(--washi);
 }
 
 .tl-map-link:hover {
-  border-color: var(--vermilion);
+  background: var(--ink);
+  color: var(--washi);
 }
 
 .tl-note {
@@ -821,7 +813,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-family: var(--serif);
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--indigo);
+  color: var(--ink);
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--rule);
@@ -856,13 +848,13 @@ table {
 }
 
 thead th {
-  background: var(--indigo);
+  background: var(--ink);
   color: var(--washi-card);
   text-align: left;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   padding: 10px 14px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
@@ -879,14 +871,13 @@ tbody td {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed var(--rule);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .map-guide {
-  margin-top: 20px;
+  margin-top: 22px;
   background: var(--washi-card);
-  border: 1px solid var(--rule);
-  border-top: 2px solid var(--indigo);
+  border: 1px solid var(--rule-strong);
 }
 
 .map-guide-head {
@@ -904,20 +895,20 @@ tbody td {
   font-family: var(--serif);
   font-size: 0.96rem;
   font-weight: 700;
-  color: var(--indigo);
-  letter-spacing: 0.06em;
+  color: var(--ink);
+  letter-spacing: 0.08em;
 }
 
 .map-guide-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   font-size: 0.8rem;
 }
 
 .map-reset-btn {
-  padding: 4px 10px;
+  padding: 4px 11px;
   border: 1px solid var(--rule-strong);
   font-size: 0.76rem;
   min-height: 28px;
@@ -926,50 +917,32 @@ tbody td {
 }
 
 .map-reset-btn:hover {
-  background: var(--indigo);
-  border-color: var(--indigo);
+  background: var(--ink);
   color: var(--washi-card);
-}
-
-.svg-route-bar {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--rule);
-  overflow-x: auto;
-}
-
-.svg-route-bar svg {
-  display: block;
-  min-width: 540px;
-  width: 100%;
-  height: auto;
 }
 
 .map-guide-body {
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  min-height: 320px;
-}
-
-.map-guide-body.is-collapsed {
-  display: none;
+  grid-template-columns: 1.3fr 0.9fr;
+  min-height: 360px;
 }
 
 .map-canvas {
   width: 100%;
-  height: 320px;
+  height: 360px;
   background: var(--washi-deep);
   border-right: 1px solid var(--rule);
   z-index: 1;
 }
 
 .map-canvas .leaflet-tile-pane {
-  filter: sepia(0.16) saturate(0.85) brightness(1.01);
+  filter: sepia(0.14) saturate(0.88) brightness(1.01);
 }
 
 .map-stops {
   display: flex;
   flex-direction: column;
-  max-height: 320px;
+  max-height: 360px;
   overflow-y: auto;
 }
 
@@ -980,7 +953,7 @@ tbody td {
   gap: 10px;
   width: 100%;
   text-align: left;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--rule);
   transition: background-color 0.2s ease;
 }
@@ -1002,8 +975,8 @@ tbody td {
   border-radius: 50%;
   background: var(--indigo);
   color: var(--washi-card);
-  font-family: var(--serif);
-  font-size: 0.72rem;
+  font-family: var(--display);
+  font-size: 0.78rem;
   font-weight: 700;
   margin-top: 2px;
 }
@@ -1044,8 +1017,8 @@ tbody td {
   color: #FAF8F2;
   border: 2px solid #FAF8F2;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
-  font-family: "Noto Serif TC", serif;
-  font-size: 12px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -1057,7 +1030,7 @@ tbody td {
 .leaflet-popup-content-wrapper {
   background: var(--washi-card);
   color: var(--ink);
-  border-radius: 2px;
+  border-radius: 0;
   border: 1px solid var(--rule-strong);
   box-shadow: 0 6px 20px rgba(30, 30, 30, 0.16);
 }
@@ -1075,7 +1048,7 @@ tbody td {
   display: block;
   font-family: var(--serif);
   font-size: 0.9rem;
-  color: var(--indigo);
+  color: var(--ink);
   margin-bottom: 3px;
 }
 
@@ -1105,21 +1078,34 @@ tbody td {
 .dining-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .dining-card {
   background: var(--washi-card);
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--indigo);
-  padding: 16px 18px;
+  border-top: 2px solid var(--ink);
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .dining-card.is-priority {
   border-top-color: var(--vermilion);
+}
+
+@media (min-width: 901px) {
+  .dining-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+  }
+  .dining-card:last-child:nth-child(odd) .dining-top,
+  .dining-card:last-child:nth-child(odd) .dining-foot {
+    grid-column: 1 / -1;
+  }
 }
 
 .dining-top {
@@ -1127,7 +1113,8 @@ tbody td {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
 }
 
 .dining-day {
@@ -1137,9 +1124,9 @@ tbody td {
 
 .dining-tag {
   padding: 2px 8px;
-  border: 1px solid var(--indigo);
-  color: var(--indigo);
-  font-size: 0.72rem;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 0.7rem;
   font-weight: 600;
 }
 
@@ -1151,7 +1138,7 @@ tbody td {
 
 .dining-title h3 {
   font-family: var(--serif);
-  font-size: 1.1rem;
+  font-size: 1.18rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.35;
@@ -1159,22 +1146,23 @@ tbody td {
 
 .dining-kr {
   font-size: 0.82rem;
+  letter-spacing: 0.04em;
   color: var(--indigo);
   margin-top: 2px;
 }
 
 .dining-meta {
   display: grid;
-  gap: 4px;
+  gap: 5px;
   font-size: 0.83rem;
   color: var(--ink-muted);
-  padding-top: 8px;
+  padding-top: 10px;
   border-top: 1px solid var(--rule);
 }
 
 .dining-meta strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .dining-note {
@@ -1185,7 +1173,7 @@ tbody td {
 
 .dining-foot {
   margin-top: auto;
-  padding-top: 9px;
+  padding-top: 10px;
   border-top: 1px dashed var(--rule);
   display: flex;
   align-items: center;
@@ -1269,16 +1257,16 @@ tbody td {
 .copy-btn {
   flex-shrink: 0;
   padding: 5px 11px;
-  border: 1px solid var(--indigo);
-  color: var(--indigo);
+  border: 1px solid var(--ink);
+  color: var(--ink);
   font-size: 0.76rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   min-height: 30px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .copy-btn:hover {
-  background: var(--indigo);
+  background: var(--ink);
   color: var(--washi-card);
 }
 
@@ -1312,7 +1300,7 @@ tbody td {
 
 .phrase-card-head strong {
   font-size: 0.88rem;
-  color: var(--indigo);
+  color: var(--ink);
 }
 
 .phrase-card small {
@@ -1337,22 +1325,23 @@ tbody td {
 
 .pocket-fab {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 22px;
+  bottom: 22px;
   z-index: 40;
   padding: 10px 16px;
-  background: var(--indigo);
+  background: var(--ink);
   color: var(--washi-card);
   border: 1px solid var(--ink);
-  box-shadow: 0 6px 20px rgba(30, 30, 30, 0.24);
+  box-shadow: 0 8px 24px rgba(22, 22, 22, 0.24);
   font-family: var(--serif);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
 }
 
 .pocket-fab:hover {
   background: var(--vermilion);
+  border-color: var(--vermilion);
 }
 
 .pocket-dialog {
@@ -1366,7 +1355,7 @@ tbody td {
 }
 
 .pocket-dialog::backdrop {
-  background: rgba(30, 30, 30, 0.55);
+  background: rgba(22, 22, 22, 0.55);
   backdrop-filter: blur(3px);
 }
 
@@ -1379,7 +1368,7 @@ tbody td {
   border-bottom: 1px solid var(--rule-strong);
   font-family: var(--serif);
   font-weight: 700;
-  color: var(--indigo);
+  color: var(--ink);
 }
 
 .pocket-body {
@@ -1396,7 +1385,8 @@ tbody td {
 
 .fx-field label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   color: var(--ink-muted);
   margin-bottom: 4px;
 }
@@ -1418,12 +1408,12 @@ tbody td {
 .fx-preset {
   padding: 4px 9px;
   border: 1px solid var(--rule-strong);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   background: var(--washi);
 }
 
 .fx-preset:hover {
-  background: var(--indigo);
+  background: var(--ink);
   color: var(--washi-card);
 }
 
@@ -1458,7 +1448,8 @@ tbody td {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
 
@@ -1476,7 +1467,7 @@ tbody td {
 @media (max-width: 900px) {
   .hero-editorial {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px;
   }
   .chapter-shelf, .day-brief-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1487,7 +1478,7 @@ tbody td {
   .map-canvas {
     border-right: 0;
     border-bottom: 1px solid var(--rule);
-    height: 270px;
+    height: 300px;
   }
   .map-stops {
     max-height: none;
@@ -1502,7 +1493,7 @@ tbody td {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 10px;
-    padding: 16px 0 12px;
+    padding: 18px 0 12px;
   }
   .masthead-side-left, .masthead-side-right {
     justify-content: center;
@@ -1510,7 +1501,6 @@ tbody td {
   .ear-box {
     writing-mode: horizontal-tb;
     border-left: 0;
-    border-right: 0;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
     padding: 3px 10px;
@@ -1523,16 +1513,12 @@ tbody td {
     height: 34px;
   }
   .issue-stamp-box {
-    border-left: 0;
-    padding-left: 0;
+    border-right: 0;
+    padding-right: 0;
     text-align: center;
   }
   .trip-pass-grid {
     grid-template-columns: 1fr;
-  }
-  .chapter-shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
   }
   .tl-item {
     grid-template-columns: 52px 1fr;
@@ -1542,13 +1528,13 @@ tbody td {
     padding: 11px 12px;
   }
   .section-block {
-    padding: 24px 0 22px;
+    padding: 26px 0 24px;
   }
   .pocket-fab {
     right: 14px;
     bottom: 14px;
     padding: 9px 14px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 }
 
@@ -1574,14 +1560,14 @@ tbody td {
   <header class="masthead">
     <div class="masthead-meta">
       <div class="masthead-meta-group">
-        <span>BUSAN · 2027</span>
+        <span>BUSAN · ISSUE 01</span>
         <span class="meta-sep" aria-hidden="true"></span>
-        <span>8 人自由行</span>
+        <span>8 GUESTS</span>
         <span class="meta-sep" aria-hidden="true"></span>
-        <span>西面 SOTA 套房</span>
+        <span>SEOMYEON</span>
       </div>
       <div class="masthead-meta-group">
-        <span>高雄小港 ⇄ 釜山金海</span>
+        <span>KHH ⇄ PUS</span>
       </div>
     </div>
     <div class="masthead-main">
@@ -1592,8 +1578,8 @@ tbody td {
         <div class="masthead-title-row">
           <h1 class="publication-name">2027-BUSAN</h1>
           <svg class="hanko-seal" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="4" y="4" width="56" height="56" rx="6" fill="none" stroke="#B83B2A" stroke-width="3.2"/>
-            <rect x="9" y="9" width="46" height="46" rx="3" fill="none" stroke="#B83B2A" stroke-width="1"/>
+            <rect x="4" y="4" width="56" height="56" rx="4" fill="none" stroke="#B83B2A" stroke-width="3.2"/>
+            <rect x="9" y="9" width="46" height="46" rx="2" fill="none" stroke="#B83B2A" stroke-width="1"/>
             <text x="32" y="34" text-anchor="middle" dominant-baseline="central" fill="#B83B2A" font-family="'Noto Serif TC', serif" font-weight="900" font-size="28">旅</text>
           </svg>
         </div>
@@ -1601,8 +1587,8 @@ tbody td {
       </div>
       <div class="masthead-side-right">
         <div class="issue-stamp-box">
-          <div class="issue-stamp-num">第 01 輯</div>
-          <div class="issue-stamp-date">2027.01.30 — 02.03</div>
+          <div class="issue-stamp-num">EDITION 2027</div>
+          <div class="issue-stamp-date">01.30 — 02.03</div>
         </div>
       </div>
     </div>
@@ -1610,13 +1596,13 @@ tbody td {
 
   <section class="hero-editorial" aria-label="旅程摘要">
     <div class="hero-copy">
-      <div class="hero-eyebrow">BUSAN ITINERARY · 8 PAX</div>
+      <div class="hero-eyebrow">Winter Coastal Dossier · Busan, Korea</div>
       <h2 class="hero-headline">從山海纜車到巷弄湯飯，<br>留五天時間<em>慢慢走。</em></h2>
-      <p class="hero-desc">2027 年 1 月 30 日（六）至 2 月 3 日（三），全程入住西面 SOTA 套房，四天飯店早餐，串起松島海景、南浦洞採購、機張滑車與海雲台海岸線。</p>
+      <p class="hero-desc">2027 年 1 月 30 日（六）至 2 月 3 日（三），8 人同行入住西面 SOTA 套房，四天飯店早餐，串起松島海景、南浦洞採購、機張滑車與海雲台海岸線。</p>
     </div>
     <aside class="trip-pass" aria-label="航班與住宿摘要">
       <div class="trip-pass-head">
-        <span>BOARDING &amp; STAY</span>
+        <span>FLIGHT &amp; RESIDENCE</span>
         <span>5 DAYS / 4 NIGHTS</span>
       </div>
       <div class="trip-pass-grid">
@@ -1643,7 +1629,7 @@ tbody td {
       </div>
       <div class="trip-pass-foot">
         <span>韓國比台灣快 1 小時</span>
-        <span>冬季 0°C～8°C · 220V 雙圓孔</span>
+        <span>0°C～8°C · 220V 雙圓孔</span>
       </div>
     </aside>
   </section>
@@ -1669,8 +1655,8 @@ tbody td {
   <div class="empty-state" id="empty-state" hidden>沒有符合條件的行程項目。</div>
 
   <footer class="colophon">
-    <span>釜山自由行 · 8 人同行 · 2027.01.30 — 02.03</span>
-    <span><a href="#top">回到頁首 ↑</a></span>
+    <span>2027-BUSAN · 8 GUESTS · 2027.01.30 — 02.03</span>
+    <span><a href="#top">TOP ↑</a></span>
   </footer>
 </div>
 
@@ -2205,16 +2191,16 @@ tbody td {
   };
 
   const chapters = [
-    { id: "overview", num: "00", date: "1/30—02/03", title: "總覽・行前錦囊", sub: "待辦、BIG 3、穿搭與退稅" },
-    ...trip.days.map((d) => ({
+    { id: "overview", num: "00", date: "01.30—02.03", title: "總覽・行前錦囊", sub: "待辦、BIG 3、穿搭與退稅" },
+    { id: "dining", num: "01", date: trip.restaurants.length + " SPOTS", title: "餐廳總覽", sub: "必點、不辣替代、價位與電話" },
+    ...trip.days.map((d, i) => ({
       id: d.id,
-      num: d.num,
+      num: String(i + 2).padStart(2, "0"),
       date: d.short + " " + d.weekday,
       title: d.title,
       sub: d.brief.dining
     })),
-    { id: "dining", num: "06", date: trip.restaurants.length + " 間精選", title: "餐廳總覽", sub: "必點、不辣替代、價位與電話" },
-    { id: "phrases", num: "07", date: trip.phrases.length + " 組語句", title: "韓文複製", sub: "k.ride 叫車地址與詢價用句" }
+    { id: "phrases", num: "07", date: trip.phrases.length + " PHRASES", title: "韓文複製", sub: "k.ride 叫車地址與詢價用句" }
   ];
 
   let activeFilter = "overview";
@@ -2266,8 +2252,8 @@ tbody td {
   const renderTabs = () => {
     const tabs = [
       { id: "overview", label: "總覽" },
-      ...trip.days.map((d) => ({ id: d.id, label: d.short })),
       { id: "dining", label: "餐廳" },
+      ...trip.days.map((d) => ({ id: d.id, label: d.short })),
       { id: "phrases", label: "韓文" },
       { id: "all", label: "全覽" }
     ];
@@ -2288,23 +2274,6 @@ tbody td {
     renderTabs();
     renderShelf();
     applyVisibility();
-  };
-
-  const buildSvgRoute = (stops) => {
-    if (!stops || !stops.length) return "";
-    const w = Math.max(540, stops.length * 112);
-    const step = (w - 80) / Math.max(1, stops.length - 1);
-    const points = stops.map((s, i) => ({ x: 40 + i * step, y: i % 2 === 0 ? 34 : 52, s }));
-    const pathD = points.map((p, i) => (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
-    const nodes = points.map((p, i) =>
-      '<g>' +
-        '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="10" fill="#264653" stroke="#FAF8F2" stroke-width="2"/>' +
-        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 0.5).toFixed(1) + '" text-anchor="middle" dominant-baseline="central" fill="#FAF8F2" font-size="10" font-weight="700">' + (i + 1) + '</text>' +
-        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 22).toFixed(1) + '" text-anchor="middle" fill="#1E1E1E" font-size="10.5" font-weight="600">' + esc(p.s.name.slice(0, 8)) + '</text>' +
-        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 16).toFixed(1) + '" text-anchor="middle" fill="#B83B2A" font-size="9.5" font-weight="600">' + esc(p.s.time) + '</text>' +
-      '</g>'
-    ).join("");
-    return '<svg viewBox="0 0 ' + w + ' 86" role="img" aria-label="站點順序圖"><path d="' + pathD + '" fill="none" stroke="#264653" stroke-width="2" stroke-dasharray="5 4" opacity="0.6"/>' + nodes + '</svg>';
   };
 
   const initDayMap = (day) => {
@@ -2380,7 +2349,6 @@ tbody td {
     const root = document.getElementById("content-root");
     const checks = loadJson(STORAGE_KEY);
     const stamps = loadJson(STAMP_KEY);
-    const isMobile = window.innerWidth <= 900;
 
     const overviewHtml =
       '<section class="section-block" id="sec-overview" data-section="overview">' +
@@ -2435,7 +2403,40 @@ tbody td {
         '</div>' +
       '</section>';
 
-    const daysHtml = trip.days.map((d) => {
+    const diningHtml =
+      '<section class="section-block" id="sec-dining" data-section="dining">' +
+        '<div class="section-head"><div class="section-num">01</div><div class="section-title-wrap"><h2>餐廳總覽<span>DINING GUIDE · 8 PAX</span></h2></div></div>' +
+        '<div class="dining-grid">' +
+          trip.restaurants.map((r) => {
+            const isPriority = r.tag.includes("預約") || r.tag.includes("主選") || r.tag.includes("訂位");
+            const naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(r.krName);
+            return (
+              '<article class="dining-card' + (isPriority ? ' is-priority' : '') + '">' +
+                '<div class="dining-top"><span class="dining-day">' + esc(r.day) + ' · ' + esc(r.area) + '</span><span class="dining-tag">' + esc(r.tag) + '</span></div>' +
+                '<div class="dining-title"><h3>' + esc(r.name) + '</h3><div class="dining-kr">' + esc(r.krName) + '</div></div>' +
+                '<div class="dining-meta">' +
+                  '<span><strong>預算：</strong>' + esc(r.budget) + '</span>' +
+                  '<span><strong>必點：</strong>' + esc(r.mustOrder) + '</span>' +
+                  '<span><strong>不辣／忌口：</strong>' + esc(r.nonSpicy) + '</span>' +
+                  '<span><strong>位置：</strong>' + esc(r.address) + '</span>' +
+                  (r.phone ? '<span><strong>電話：</strong><a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a></span>' : '') +
+                '</div>' +
+                '<p class="dining-note">' + esc(r.note) + '</p>' +
+                '<div class="dining-foot">' +
+                  '<div class="dining-links">' +
+                    '<a href="' + esc(r.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>' +
+                    '<a href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer">Naver 地圖 ↗</a>' +
+                  '</div>' +
+                  '<button class="copy-btn" type="button" data-copy="' + esc(r.krName) + '">複製韓文店名</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join("") +
+        '</div>' +
+      '</section>';
+
+    const daysHtml = trip.days.map((d, dIdx) => {
+      const secNum = String(dIdx + 2).padStart(2, "0");
       const flowHtml = d.routeFlow.map((node, idx) =>
         '<span class="flow-node">' + esc(node.label) + '</span>' +
         (idx < d.routeFlow.length - 1 ? '<span class="flow-arrow">' + (node.line ? lineBadgeHtml(node.line) : '') + '➔</span>' : '')
@@ -2487,15 +2488,13 @@ tbody td {
       const mapGuideHtml = d.routeStops && d.routeStops.length
         ? '<div class="map-guide">' +
             '<div class="map-guide-head">' +
-              '<h3 class="map-guide-title">每日地圖導覽｜' + esc(d.short) + ' 動線</h3>' +
+              '<h3 class="map-guide-title">每日地理動線｜' + esc(d.short) + ' 真實地圖</h3>' +
               '<div class="map-guide-actions">' +
                 (routeUrl ? '<a href="' + esc(routeUrl) + '" target="_blank" rel="noopener noreferrer">Google 多點路線 ↗</a>' : '') +
-                '<button class="map-reset-btn" type="button" data-toggle-map="' + esc(d.id) + '">' + (isMobile ? '展開街區地圖' : '收合街區地圖') + '</button>' +
                 '<button class="map-reset-btn" type="button" data-reset-map="' + esc(d.id) + '">全覽視野</button>' +
               '</div>' +
             '</div>' +
-            '<div class="svg-route-bar">' + buildSvgRoute(d.routeStops) + '</div>' +
-            '<div class="map-guide-body' + (isMobile ? ' is-collapsed' : '') + '" id="map-body-' + esc(d.id) + '">' +
+            '<div class="map-guide-body">' +
               '<div class="map-canvas" id="map-' + esc(d.id) + '"></div>' +
               '<div class="map-stops" id="stops-' + esc(d.id) + '">' +
                 d.routeStops.map((s, idx) =>
@@ -2525,7 +2524,7 @@ tbody td {
 
       return (
         '<section class="section-block" id="sec-' + esc(d.id) + '" data-section="' + esc(d.id) + '">' +
-          '<div class="section-head"><div class="section-num">' + esc(d.num) + '</div><div class="section-title-wrap"><h2>' + esc(d.short + ' ' + d.weekday + '｜' + d.title) + '<span>DAY ' + esc(d.num) + ' · BUSAN 2027</span></h2></div></div>' +
+          '<div class="section-head"><div class="section-num">' + esc(secNum) + '</div><div class="section-title-wrap"><h2>' + esc(d.short + ' ' + d.weekday + '｜' + d.title) + '<span>DAY ' + esc(d.num) + ' · BUSAN 2027</span></h2></div></div>' +
           briefHtml +
           timelineHtml +
           mapGuideHtml +
@@ -2533,38 +2532,6 @@ tbody td {
         '</section>'
       );
     }).join("");
-
-    const diningHtml =
-      '<section class="section-block" id="sec-dining" data-section="dining">' +
-        '<div class="section-head"><div class="section-num">06</div><div class="section-title-wrap"><h2>餐廳總覽<span>DINING GUIDE · 8 PAX</span></h2></div></div>' +
-        '<div class="dining-grid">' +
-          trip.restaurants.map((r) => {
-            const isPriority = r.tag.includes("預約") || r.tag.includes("主選") || r.tag.includes("訂位");
-            const naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(r.krName);
-            return (
-              '<article class="dining-card' + (isPriority ? ' is-priority' : '') + '">' +
-                '<div class="dining-top"><span class="dining-day">' + esc(r.day) + ' · ' + esc(r.area) + '</span><span class="dining-tag">' + esc(r.tag) + '</span></div>' +
-                '<div class="dining-title"><h3>' + esc(r.name) + '</h3><div class="dining-kr">' + esc(r.krName) + '</div></div>' +
-                '<div class="dining-meta">' +
-                  '<span><strong>預算：</strong>' + esc(r.budget) + '</span>' +
-                  '<span><strong>必點：</strong>' + esc(r.mustOrder) + '</span>' +
-                  '<span><strong>不辣／忌口：</strong>' + esc(r.nonSpicy) + '</span>' +
-                  '<span><strong>位置：</strong>' + esc(r.address) + '</span>' +
-                  (r.phone ? '<span><strong>電話：</strong><a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a></span>' : '') +
-                '</div>' +
-                '<p class="dining-note">' + esc(r.note) + '</p>' +
-                '<div class="dining-foot">' +
-                  '<div class="dining-links">' +
-                    '<a href="' + esc(r.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>' +
-                    '<a href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer">Naver 地圖 ↗</a>' +
-                  '</div>' +
-                  '<button class="copy-btn" type="button" data-copy="' + esc(r.krName) + '">複製韓文店名</button>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join("") +
-        '</div>' +
-      '</section>';
 
     const phrasesHtml =
       '<section class="section-block" id="sec-phrases" data-section="phrases">' +
@@ -2580,7 +2547,7 @@ tbody td {
         '</div>' +
       '</section>';
 
-    root.innerHTML = overviewHtml + daysHtml + diningHtml + phrasesHtml;
+    root.innerHTML = overviewHtml + diningHtml + daysHtml + phrasesHtml;
 
     root.querySelectorAll("[data-stamp]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2591,26 +2558,6 @@ tbody td {
         btn.classList.toggle("is-stamped", next[id]);
         btn.setAttribute("aria-pressed", String(!!next[id]));
         btn.closest(".tl-item").classList.toggle("is-stamped", !!next[id]);
-      });
-    });
-
-    root.querySelectorAll("[data-toggle-map]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const dayId = btn.getAttribute("data-toggle-map");
-        const body = document.getElementById("map-body-" + dayId);
-        const collapsed = body.classList.toggle("is-collapsed");
-        btn.textContent = collapsed ? "展開街區地圖" : "收合街區地圖";
-        if (!collapsed) {
-          const day = trip.days.find((d) => d.id === dayId);
-          if (day) initDayMap(day);
-          const entry = dayMaps.get(dayId);
-          if (entry) {
-            setTimeout(() => {
-              entry.map.invalidateSize();
-              entry.map.fitBounds(entry.bounds, { padding: [32, 32] });
-            }, 60);
-          }
-        }
       });
     });
 
@@ -2725,17 +2672,14 @@ tbody td {
       sec.hidden = !show;
       if (show) {
         visibleCount += 1;
-        const body = document.getElementById("map-body-" + id);
-        if (body && !body.classList.contains("is-collapsed")) {
-          const day = trip.days.find((d) => d.id === id);
-          if (day) initDayMap(day);
-          const entry = dayMaps.get(id);
-          if (entry) {
-            setTimeout(() => {
-              entry.map.invalidateSize();
-              entry.map.fitBounds(entry.bounds, { padding: [32, 32] });
-            }, 60);
-          }
+        const day = trip.days.find((d) => d.id === id);
+        if (day) initDayMap(day);
+        const entry = dayMaps.get(id);
+        if (entry) {
+          setTimeout(() => {
+            entry.map.invalidateSize();
+            entry.map.fitBounds(entry.bounds, { padding: [32, 32] });
+          }, 60);
         }
       }
     });
