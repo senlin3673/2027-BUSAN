@@ -23,7 +23,7 @@
   "flightNote": "航班依提供的訂位資料，各地均用當地時間。韓國比台灣快 1 小時。",
   "overview": [
     { "date": "1/30 六", "day": "高雄出發、金海機場換錢", "night": "輕軌轉地鐵入住、密陽豬肉湯飯" },
-    { "date": "1/31 日", "day": "松島纜車、札嘎其帝王蟹", "night": "南浦洞採購後回西面，螞蟻家、教保文庫" },
+    { "date": "1/31 日", "day": "松島纜車、札嘎其帝王蟹", "night": "南浦洞採購後回西面，福順豬肋排、教保文庫" },
     { "date": "2/01 一", "day": "滑車 5 趟、明倫進士燒肉", "night": "MOMOS 咖啡、廣安里炸雞看夜景" },
     { "date": "2/02 二", "day": "水族館、展望台、海岸鐵道", "night": "沙上紅蟹吃到飽，視時間逛 Outlet" },
     { "date": "2/03 三", "day": "飯店早餐、包車赴機場", "night": "14:00 抵達高雄（台灣時間）" }
@@ -125,7 +125,7 @@
         { "time": "14:00", "plan": "國際市場寢具街", "note": "預留 60～90 分鐘比價、壓縮及秤重" },
         { "time": "15:30", "plan": "南浦洞、光復路", "note": "逛街或找咖啡店休息" },
         { "time": "16:30", "plan": "樂天超市光復店", "note": "18:00 左右搭車回飯店放戰利品" },
-        { "time": "19:10", "plan": "螞蟻家西面店", "note": "章魚牛腸蝦仁鍋，可分兩桌點不同辣度" },
+        { "time": "19:10", "plan": "福順豬肋排西面店", "note": "복순쪽갈비 서면점（備案：螞蟻家西面店），可點原味・醬油・辣醬" },
         { "time": "20:15", "plan": "教保文庫釜山店", "note": "中央大路 658 號，逛約 45 分鐘後回飯店" }
       ],
       "routeStops": [
@@ -134,7 +134,7 @@
         { "name": "BIFF 廣場", "time": "13:40", "transit": "步行前往買堅果糖餅", "lat": 35.0987, "lng": 129.0289, "query": "BIFF Square Busan" },
         { "name": "國際市場寢具街", "time": "14:00", "transit": "五福・藝珠寢具比價壓縮", "lat": 35.1008, "lng": 129.0286, "query": "오복침구 부산" },
         { "name": "樂天超市光復店", "time": "16:30", "transit": "南浦洞採購後搭車回飯店", "lat": 35.0980, "lng": 129.0365, "query": "Lotte Mart Gwangbok Busan" },
-        { "name": "螞蟻家西面店", "time": "19:10", "transit": "章魚牛腸蝦仁鍋", "lat": 35.1543, "lng": 129.0577, "query": "개미집 서면" },
+        { "name": "福順豬肋排西面店", "time": "19:10", "transit": "炭烤豬肋排（備案：螞蟻家西面店）", "lat": 35.1563, "lng": 129.0589, "query": "복순쪽갈비 서면점" },
         { "name": "教保文庫釜山店", "time": "20:15", "transit": "中央大路 658 號，逛約 45 分鐘", "lat": 35.1506, "lng": 129.0595, "query": "교보문고 부산점" }
       ],
       "links": [
@@ -142,7 +142,8 @@
         { "label": "札嘎其市場", "url": "https://www.google.com/maps/search/?api=1&query=Jagalchi+Market+Busan" },
         { "label": "BIFF 廣場", "url": "https://www.google.com/maps/search/?api=1&query=BIFF+Square+Busan" },
         { "label": "樂天超市", "url": "https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Gwangbok+Busan" },
-        { "label": "螞蟻家", "url": "https://www.google.com/maps/search/?api=1&query=%EA%B0%9C%EB%AF%B8%EC%A7%91+%EC%84%9C%EB%A9%B4" },
+        { "label": "福順豬肋排", "url": "https://www.google.com/maps/search/?api=1&query=%EB%B3%B5%EC%88%9C%EC%AA%BD%EA%B0%88%EB%B9%84+%EC%84%9C%EB%A9%B4%EC%A0%90" },
+        { "label": "備案：螞蟻家", "url": "https://www.google.com/maps/search/?api=1&query=%EA%B0%9C%EB%AF%B8%EC%A7%91+%EC%84%9C%EB%A9%B4" },
         { "label": "教保文庫", "url": "https://www.google.com/maps/search/?api=1&query=%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0+%EB%B6%80%EC%82%B0%EC%A0%90" }
       ],
       "notes": [
@@ -164,6 +165,13 @@
             { "label": "五福寢具", "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%A4%EB%B3%B5%EC%B9%A8%EA%B5%AC+%EB%B6%80%EC%82%B0" },
             { "label": "藝珠寢具", "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%88%EC%A3%BC%EC%9D%B4%EB%B6%88+%EB%B6%80%EC%82%B0" },
             { "label": "備案：釜山鎮市場", "url": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%A7%84%EC%8B%9C%EC%9E%A5" }
+          ]
+        },
+        {
+          "heading": "福順豬肋排｜週日候位提醒",
+          "body": [
+            "복순쪽갈비 서면점｜부산 부산진구 중앙대로691번가길 5 1층（週日 15:30～00:00）。",
+            "採現場平板候位，18:00 回西面放戰利品時可先派人抽兩桌各 4 人；若候位逾 30 分鐘，改吃備案螞蟻家西面店。"
           ]
         }
       ]
@@ -283,6 +291,7 @@
     { "label": "帝王蟹 8 人詢價", "kr": "저희는 8명이에요. 킹크랩 5~6kg에 찜 비용과 상차림 비용까지 총 얼마예요?", "note": "札嘎其一樓選購時出示" },
     { "label": "五福寢具（國際市場）", "kr": "오복침구", "note": "國際市場 2 街 29 號 · 051-246-2480" },
     { "label": "藝珠寢具（國際市場）", "kr": "예주이불", "note": "國際市場 2 街 6 號" },
+    { "label": "福順豬肋排（西面店）", "kr": "복순쪽갈비 서면점", "note": "Day 2 晚餐 · 중앙대로691번가길 5" },
     { "label": "大蟹 1 番地（沙上）", "kr": "부산 사상구 광장로93번길 51", "note": "Day 4 紅蟹吃到飽 · 010-3222-5276" }
   ]
 }
