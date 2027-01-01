@@ -113,7 +113,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 16px;
+  gap: 10px 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--rule);
   font-size: 0.8125rem;
@@ -125,7 +125,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 8px 14px;
 }
 
 .meta-sep {
@@ -142,7 +142,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 20px;
-  padding: 26px 0 18px;
+  padding: 24px 0 16px;
 }
 
 .masthead-side-left {
@@ -170,38 +170,41 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  min-width: 0;
 }
 
 .masthead-title-row {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 14px;
+  max-width: 100%;
 }
 
 .publication-name {
   font-family: var(--serif);
   font-weight: 900;
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
-  letter-spacing: 0.22em;
-  text-indent: 0.22em;
-  line-height: 1.1;
+  font-size: clamp(1.75rem, 4.6vw, 3.6rem);
+  letter-spacing: 0.16em;
+  line-height: 1.15;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .hanko-seal {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   transform: rotate(-3deg);
   filter: drop-shadow(0 1px 1px rgba(184, 59, 42, 0.14));
 }
 
 .publication-tagline {
-  margin-top: 14px;
+  margin-top: 12px;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(0.95rem, 1.4vw, 1.125rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(0.92rem, 1.4vw, 1.1rem);
+  letter-spacing: 0.12em;
   color: var(--ink-muted);
 }
 
@@ -232,148 +235,67 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   margin-top: 2px;
 }
 
-.compass-section {
-  margin-top: 26px;
-  padding: 24px 0 30px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.compass-layout {
+.hero-editorial {
   display: grid;
-  grid-template-columns: minmax(280px, 390px) 1fr;
-  gap: 36px;
-  align-items: center;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: stretch;
 }
 
-.compass-stage {
+.hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  position: relative;
 }
 
-.compass-svg {
-  width: 100%;
-  max-width: 370px;
-  height: auto;
-  overflow: visible;
-  user-select: none;
-}
-
-.compass-needle-group {
-  transform-origin: 210px 210px;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.compass-node {
-  cursor: pointer;
-  outline: none;
-}
-
-.compass-node-disc {
-  fill: var(--washi-card);
-  stroke: var(--indigo);
-  stroke-width: 1.25;
-  transition: fill 0.28s ease, stroke 0.28s ease, stroke-width 0.28s ease;
-}
-
-.compass-node:hover .compass-node-disc,
-.compass-node:focus-visible .compass-node-disc {
-  fill: var(--washi-deep);
-  stroke: var(--vermilion);
-  stroke-width: 1.75;
-}
-
-.compass-node.is-active .compass-node-disc {
-  fill: var(--vermilion);
-  stroke: var(--vermilion);
-  stroke-width: 2;
-}
-
-.compass-node-code {
-  font-family: var(--serif);
-  font-size: 10px;
-  font-weight: 700;
-  fill: var(--indigo);
-  text-anchor: middle;
-  dominant-baseline: central;
-  transition: fill 0.28s ease;
-}
-
-.compass-node-label {
-  font-family: var(--sans);
-  font-size: 9px;
-  font-weight: 500;
-  fill: var(--ink-muted);
-  text-anchor: middle;
-  dominant-baseline: central;
-  transition: fill 0.28s ease;
-}
-
-.compass-node.is-active .compass-node-code,
-.compass-node.is-active .compass-node-label {
-  fill: var(--washi-card);
-}
-
-.spotlight-card {
-  background: var(--washi-card);
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--indigo);
-  padding: 28px 30px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.spotlight-kicker {
-  display: flex;
+.hero-eyebrow {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
+  gap: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
   color: var(--vermilion);
   font-weight: 600;
+  margin-bottom: 12px;
 }
 
-.spotlight-title {
+.hero-eyebrow::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--vermilion);
+}
+
+.hero-headline {
   font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
   font-weight: 900;
-  line-height: 1.3;
+  line-height: 1.32;
   letter-spacing: 0.04em;
   color: var(--ink);
+  margin-bottom: 12px;
 }
 
-.spotlight-lead {
+.hero-headline em {
+  font-style: normal;
+  color: var(--vermilion);
+}
+
+.hero-desc {
   color: var(--ink-muted);
   font-size: 0.95rem;
   line-height: 1.85;
+  max-width: 540px;
 }
 
-.spotlight-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
-  font-size: 0.875rem;
-}
-
-.spotlight-meta-item strong {
-  display: block;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-muted);
-  font-weight: 500;
-  margin-bottom: 2px;
-}
-
-.spotlight-actions {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 6px;
+  margin-top: 20px;
 }
 
 .btn-editorial {
@@ -409,6 +331,161 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   color: var(--washi-card);
 }
 
+.trip-pass {
+  background: var(--washi-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--indigo);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.trip-pass-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule-strong);
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.trip-pass-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+.pass-item small {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.pass-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pass-item span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.trip-pass-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.chapter-shelf-section {
+  padding: 24px 0 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.chapter-shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.chapter-shelf-head h2 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--indigo);
+}
+
+.chapter-shelf-head span {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+}
+
+.chapter-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.chapter-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--washi-card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--indigo);
+  padding: 14px 15px 13px;
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.18s ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--vermilion);
+  box-shadow: 0 6px 14px rgba(30, 30, 30, 0.08);
+}
+
+.chapter-card.is-active {
+  background: var(--washi);
+  border-color: var(--vermilion);
+  border-left-width: 4px;
+}
+
+.chapter-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.chapter-num {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  letter-spacing: 0.08em;
+}
+
+.chapter-date {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.chapter-title {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.chapter-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
 .nav-bar {
   position: sticky;
   top: 0;
@@ -437,9 +514,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .day-tab {
   white-space: nowrap;
-  padding: 6px 13px;
-  font-size: 0.875rem;
-  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  letter-spacing: 0.05em;
   color: var(--ink-muted);
   border-bottom: 2px solid transparent;
   min-height: 38px;
@@ -833,6 +910,105 @@ tbody tr:hover {
   grid-template-columns: 1fr;
 }
 
+.dining-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dining-card {
+  background: var(--washi-card);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--indigo);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dining-card.is-priority {
+  border-top-color: var(--vermilion);
+}
+
+.dining-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+}
+
+.dining-day {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.dining-tag {
+  padding: 2px 8px;
+  border: 1px solid var(--indigo);
+  color: var(--indigo);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.dining-card.is-priority .dining-tag {
+  border-color: var(--vermilion);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+}
+
+.dining-title h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.dining-kr {
+  font-size: 0.84rem;
+  color: var(--indigo);
+  margin-top: 2px;
+}
+
+.dining-meta {
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.dining-meta strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.dining-note {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+.dining-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.dining-links {
+  display: flex;
+  gap: 12px;
+}
+
 .checklist {
   list-style: none;
   display: grid;
@@ -992,11 +1168,14 @@ tbody tr:hover {
 }
 
 @media (max-width: 900px) {
-  .compass-layout {
+  .hero-editorial {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
   }
-  .two-col, .notes-grid, .phrase-grid, .map-guide-body {
+  .chapter-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .two-col, .notes-grid, .phrase-grid, .dining-grid, .map-guide-body {
     grid-template-columns: 1fr;
   }
   .map-canvas {
@@ -1030,16 +1209,24 @@ tbody tr:hover {
     border-bottom: 1px solid var(--rule);
     padding: 4px 12px;
   }
+  .publication-name {
+    letter-spacing: 0.08em;
+  }
+  .hanko-seal {
+    width: 34px;
+    height: 34px;
+  }
   .issue-stamp-box {
     border-left: 0;
     padding-left: 0;
     text-align: center;
   }
-  .spotlight-card {
-    padding: 20px 18px;
-  }
-  .spotlight-meta {
+  .trip-pass-grid {
     grid-template-columns: 1fr;
+  }
+  .chapter-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
   .nav-bar {
     flex-direction: column;
@@ -1062,7 +1249,7 @@ tbody tr:hover {
 }
 
 @media print {
-  .nav-bar, .compass-section, .copy-btn, .spotlight-actions, .map-canvas, .map-reset-btn {
+  .nav-bar, .chapter-shelf-section, .copy-btn, .hero-actions, .map-canvas, .map-reset-btn {
     display: none !important;
   }
   body {
@@ -1120,24 +1307,56 @@ tbody tr:hover {
     </div>
   </header>
 
-  <section class="compass-section" aria-label="行程羅盤">
-    <div class="compass-layout">
-      <div class="compass-stage">
-        <svg class="compass-svg" viewBox="0 0 420 420" role="img" aria-label="釜山五天四夜行程羅盤">
-          <circle cx="210" cy="210" r="188" fill="none" stroke="rgba(30,30,30,0.14)" stroke-width="1"/>
-          <circle cx="210" cy="210" r="154" fill="none" stroke="rgba(38,70,83,0.22)" stroke-width="1" stroke-dasharray="3 5"/>
-          <circle cx="210" cy="210" r="88" fill="var(--washi-card)" stroke="rgba(30,30,30,0.22)" stroke-width="1"/>
-          <g class="compass-needle-group" id="compass-needle">
-            <polygon points="210,126 215,210 210,226 205,210" fill="#B83B2A"/>
-            <circle cx="210" cy="210" r="6" fill="#1E1E1E"/>
-          </g>
-          <text x="210" y="196" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="11" letter-spacing="2" fill="#5E5A52">BUSAN</text>
-          <text x="210" y="242" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="13" font-weight="700" letter-spacing="2" fill="#264653" id="compass-center-label">總覽</text>
-          <g id="compass-nodes"></g>
-        </svg>
+  <section class="hero-editorial" aria-label="旅程摘要">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">BUSAN ITINERARY · 8 PAX</div>
+      <h2 class="hero-headline">從山海纜車到巷弄湯飯，<br>留五天時間<em>慢慢走。</em></h2>
+      <p class="hero-desc">2027 年 1 月 30 日（六）至 2 月 3 日（三），全程入住西面 SOTA 套房，四天飯店早餐，串起松島海景、南浦洞採購、機張滑車與海雲台海岸線。</p>
+      <div class="hero-actions">
+        <a class="btn-editorial primary" href="#sec-overview">行前與總覽 ↓</a>
+        <a class="btn-editorial" href="#sec-dining">餐廳總覽 ↓</a>
       </div>
-      <div class="spotlight-card" id="spotlight-card"></div>
     </div>
+    <aside class="trip-pass" aria-label="航班與住宿摘要">
+      <div class="trip-pass-head">
+        <span>BOARDING &amp; STAY</span>
+        <span>5 DAYS / 4 NIGHTS</span>
+      </div>
+      <div class="trip-pass-grid">
+        <div class="pass-item">
+          <small>去程 · 1/30 六</small>
+          <strong>BX586</strong>
+          <span>高雄 15:00 → 釜山 18:25</span>
+        </div>
+        <div class="pass-item">
+          <small>回程 · 2/03 三</small>
+          <strong>BX585</strong>
+          <span>釜山 12:00 → 高雄 14:00</span>
+        </div>
+        <div class="pass-item">
+          <small>住宿據點</small>
+          <strong>SOTA 套房釜山西面</strong>
+          <span>凡內谷站 6 號出口電梯</span>
+        </div>
+        <div class="pass-item">
+          <small>周遊券配置</small>
+          <strong>BIG 3 + 滑車 + 膠囊</strong>
+          <span>每人 ₩102,000（未含水族館）</span>
+        </div>
+      </div>
+      <div class="trip-pass-foot">
+        <span>韓國比台灣快 1 小時</span>
+        <span>當地時間為準</span>
+      </div>
+    </aside>
+  </section>
+
+  <section class="chapter-shelf-section" aria-label="章節目錄">
+    <div class="chapter-shelf-head">
+      <h2>行旅章節目錄</h2>
+      <span>8 個章節 · 五天四夜完整動線</span>
+    </div>
+    <div class="chapter-shelf" id="chapter-shelf"></div>
   </section>
 
   <nav class="nav-bar" aria-label="行程分日篩選">
@@ -1445,6 +1664,116 @@ tbody tr:hover {
       "notes": []
     }
   ],
+  "restaurants": [
+    {
+      "day": "Day 1 · 1/30 六 21:30",
+      "area": "西面",
+      "name": "密陽血腸豬肉湯飯",
+      "krName": "밀양순대돼지국밥",
+      "tag": "晚餐",
+      "phone": "",
+      "price": "",
+      "address": "西面站商圈（近飯店）",
+      "note": "想吃清淡可點原味，步行前往。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B0%80%EC%96%91%EC%88%9C%EB%8C%80%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4"
+    },
+    {
+      "day": "Day 2 · 1/31 日 11:50",
+      "area": "南浦洞",
+      "name": "札嘎其市場 帝王蟹",
+      "krName": "자갈치시장 킹크랩",
+      "tag": "午餐",
+      "phone": "",
+      "price": "現場秤重詢價",
+      "address": "札嘎其市場 1 樓選購・2 樓料理",
+      "note": "預留約 2 小時；8 人以合計 5～6 公斤詢價，核對單價、秤重、清蒸費與開桌費。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jagalchi+Market+Busan"
+    },
+    {
+      "day": "Day 2 · 1/31 日 19:10",
+      "area": "西面",
+      "name": "福順豬肋排 西面店",
+      "krName": "복순쪽갈비 서면점",
+      "tag": "主選晚餐",
+      "phone": "",
+      "price": "原味・醬油・辣醬",
+      "address": "부산 부산진구 중앙대로691번가길 5 1층",
+      "note": "週日 15:30～00:00。採現場平板候位，18:00 回西面時可先派人抽兩桌各 4 人；可搭配奶油義大利麵。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B3%B5%EC%88%9C%EC%AA%BD%EA%B0%88%EB%B9%84+%EC%84%9C%EB%A9%B4%EC%A0%90"
+    },
+    {
+      "day": "Day 2 · 1/31 日 19:10",
+      "area": "西面",
+      "name": "螞蟻家 西面店",
+      "krName": "개미집 서면",
+      "tag": "晚餐備案",
+      "phone": "",
+      "price": "",
+      "address": "西面商圈",
+      "note": "章魚牛腸蝦仁鍋，可分兩桌點不同辣度；福順候位逾 30 分鐘時改吃此店。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EA%B0%9C%EB%AF%B8%EC%A7%91+%EC%84%9C%EB%A9%B4"
+    },
+    {
+      "day": "Day 3 · 2/01 一 13:00",
+      "area": "萇山／海雲台",
+      "name": "明倫進士排骨 海雲台店",
+      "krName": "명륜진사갈비 해운대",
+      "tag": "午餐・可訂位",
+      "phone": "051-703-0674",
+      "price": "成人參考價 ₩21,900",
+      "address": "萇山站附近",
+      "note": "燒肉吃到飽；訂位詢問能否安排兩桌各 4 人。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84+%ED%95%B4%EC%9A%B4%EB%8C%80"
+    },
+    {
+      "day": "Day 3 · 2/01 一 15:00",
+      "area": "Marine City",
+      "name": "MOMOS 咖啡 Marine City",
+      "krName": "모모스커피 마린시티",
+      "tag": "下午茶",
+      "phone": "",
+      "price": "",
+      "address": "Marine City 沿海區",
+      "note": "喝咖啡或買豆子、耳掛包，之後沿海散步。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOMOS+Coffee+Marine+City+Busan"
+    },
+    {
+      "day": "Day 3 · 2/01 一 18:30",
+      "area": "廣安里",
+      "name": "VONS Chicken 海景炸雞",
+      "krName": "본스치킨 광안리",
+      "tag": "主選晚餐",
+      "phone": "051-757-7525",
+      "price": "先點 3 份分享",
+      "address": "廣安里海灘旁",
+      "note": "訂位詢問能否安排兩桌靠窗看大橋夜景；備案為八道炸雞（팔도실비집）。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=VONS+Chicken+Gwangalli+Busan"
+    },
+    {
+      "day": "Day 4 · 2/02 二 11:30",
+      "area": "海雲台市場",
+      "name": "海雲台市場 尚國家",
+      "krName": "상국이네김밥 해운대",
+      "tag": "午餐輕食",
+      "phone": "",
+      "price": "",
+      "address": "海雲台傳統市場內",
+      "note": "分享辣炒年糕、魚板及飯捲，午餐吃輕些以留肚子給晚餐紅蟹。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%EA%B5%AD%EC%9D%B4%EB%84%A4%EA%B9%80%EB%B0%A5+%ED%95%B4%EC%9A%B4%EB%8C%80"
+    },
+    {
+      "day": "Day 4 · 2/02 二 18:45",
+      "area": "沙上",
+      "name": "大蟹 1 番地 紅蟹吃到飽",
+      "krName": "대게1번지 사상",
+      "tag": "需預約晚餐",
+      "phone": "010-3222-5276",
+      "price": "參考價每人 ₩38,000",
+      "address": "부산 사상구 광장로93번길 51",
+      "note": "務必事先預約兩桌各 4 人，並確認紅蟹供貨與最晚入場時間；用餐約 2 小時。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EA%B2%8C1%EB%B2%88%EC%A7%80+%EC%82%AC%EC%83%81"
+    }
+  ],
   "phrases": [
     { "label": "飯店地址（SOTA 西面）", "kr": "부산 부산진구 중앙대로 654", "note": "k.ride 叫車貼上用" },
     { "label": "地鐵凡內谷站", "kr": "범내골역", "note": "1 號線，6 號出口附近有電梯" },
@@ -1463,23 +1792,20 @@ tbody tr:hover {
   const trip = JSON.parse(document.getElementById("trip-data").textContent);
   const STORAGE_KEY = "travel_pulse_prep_" + trip.id;
 
-  const dialNodes = [
-    { id: "overview", code: "00", label: "總覽", kicker: "OVERVIEW & PREP", title: trip.title + " · " + trip.subtitle, lead: trip.tagline, metaA: ["去程航班", trip.flights[0].code + " · " + trip.flights[0].route], metaB: ["住宿據點", trip.hotel.name + "（凡內谷站）"] },
+  const chapters = [
+    { id: "overview", num: "00", date: "1/30—02/03", title: "總覽與行前", sub: "航班、住宿、待辦與票券試算" },
     ...trip.days.map((d) => ({
       id: d.id,
-      code: d.num,
-      label: d.short,
-      kicker: "DAY " + d.num + " · " + d.short + "（" + d.weekday + "）",
+      num: d.num,
+      date: d.short + " " + d.weekday,
       title: d.title,
-      lead: d.lead,
-      metaA: ["首項行程", d.schedule[0].time + " " + d.schedule[0].plan],
-      metaB: ["晚間重點", d.schedule[d.schedule.length - 1].time + " " + d.schedule[d.schedule.length - 1].plan]
+      sub: d.schedule[0].time + " — " + d.schedule[d.schedule.length - 1].plan
     })),
-    { id: "phrases", code: "06", label: "韓文", kicker: "KOREAN PHRASES", title: "常用韓文與叫車複製", lead: "收錄 k.ride 叫車地址、地鐵站名與市場詢價語句，手機點擊即可複製。", metaA: ["適用場景", "k.ride 叫車 / 餐廳 / 市場"], metaB: ["收錄筆數", trip.phrases.length + " 組常用韓文"] }
+    { id: "dining", num: "06", date: "9 間精選", title: "餐廳總覽", sub: "地址、電話、價位與訂位提醒" },
+    { id: "phrases", num: "07", date: trip.phrases.length + " 組語句", title: "韓文複製", sub: "k.ride 叫車地址與詢價用句" }
   ];
 
   let activeFilter = "all";
-  let activeDial = "overview";
   let searchQuery = "";
   const dayMaps = new Map();
 
@@ -1500,118 +1826,45 @@ tbody tr:hover {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   };
 
-  const renderCompass = () => {
-    const svgNS = "http://www.w3.org/2000/svg";
-    const container = document.getElementById("compass-nodes");
-    container.innerHTML = "";
-    const cx = 210, cy = 210, r = 154;
-    dialNodes.forEach((node, idx) => {
-      const angleDeg = -90 + (360 / dialNodes.length) * idx;
-      const rad = (angleDeg * Math.PI) / 180;
-      const x = cx + r * Math.cos(rad);
-      const y = cy + r * Math.sin(rad);
+  const renderShelf = () => {
+    const shelf = document.getElementById("chapter-shelf");
+    shelf.innerHTML = chapters.map((c) =>
+      '<button class="chapter-card' + (activeFilter === c.id ? " is-active" : "") + '" type="button" data-chapter="' + esc(c.id) + '">' +
+        '<div class="chapter-card-top"><span class="chapter-num">' + esc(c.num) + '</span><span class="chapter-date">' + esc(c.date) + '</span></div>' +
+        '<div class="chapter-title">' + esc(c.title) + '</div>' +
+        '<div class="chapter-sub">' + esc(c.sub) + '</div>' +
+      '</button>'
+    ).join("");
 
-      const g = document.createElementNS(svgNS, "g");
-      g.setAttribute("class", "compass-node" + (node.id === activeDial ? " is-active" : ""));
-      g.setAttribute("tabindex", "0");
-      g.setAttribute("role", "button");
-      g.setAttribute("aria-label", node.label + " " + node.title);
-
-      const disc = document.createElementNS(svgNS, "circle");
-      disc.setAttribute("cx", x.toFixed(1));
-      disc.setAttribute("cy", y.toFixed(1));
-      disc.setAttribute("r", "24");
-      disc.setAttribute("class", "compass-node-disc");
-
-      const code = document.createElementNS(svgNS, "text");
-      code.setAttribute("x", x.toFixed(1));
-      code.setAttribute("y", (y - 6).toFixed(1));
-      code.setAttribute("class", "compass-node-code");
-      code.textContent = node.code;
-
-      const label = document.createElementNS(svgNS, "text");
-      label.setAttribute("x", x.toFixed(1));
-      label.setAttribute("y", (y + 8).toFixed(1));
-      label.setAttribute("class", "compass-node-label");
-      label.textContent = node.label;
-
-      g.append(disc, code, label);
-      const activate = () => selectDial(node.id, true);
-      g.addEventListener("click", activate);
-      g.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          activate();
-        }
+    shelf.querySelectorAll(".chapter-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-chapter");
+        setFilter(id);
+        const target = document.getElementById("sec-" + id);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
       });
-      container.appendChild(g);
     });
-    updateCompassNeedle();
-  };
-
-  const updateCompassNeedle = () => {
-    const idx = dialNodes.findIndex((n) => n.id === activeDial);
-    const deg = (360 / dialNodes.length) * Math.max(0, idx);
-    document.getElementById("compass-needle").style.transform = "rotate(" + deg + "deg)";
-    const current = dialNodes[idx] || dialNodes[0];
-    document.getElementById("compass-center-label").textContent = current.label;
-    renderSpotlight(current);
-  };
-
-  const renderSpotlight = (node) => {
-    const box = document.getElementById("spotlight-card");
-    box.innerHTML =
-      '<div class="spotlight-kicker"><span>' + esc(node.kicker) + '</span><span>' + esc(trip.dateRange) + '</span></div>' +
-      '<h2 class="spotlight-title">' + esc(node.title) + '</h2>' +
-      '<p class="spotlight-lead">' + esc(node.lead) + '</p>' +
-      '<div class="spotlight-meta">' +
-        '<div class="spotlight-meta-item"><strong>' + esc(node.metaA[0]) + '</strong><span>' + esc(node.metaA[1]) + '</span></div>' +
-        '<div class="spotlight-meta-item"><strong>' + esc(node.metaB[0]) + '</strong><span>' + esc(node.metaB[1]) + '</span></div>' +
-      '</div>' +
-      '<div class="spotlight-actions">' +
-        '<a class="btn-editorial primary" href="#sec-' + esc(node.id) + '">前往該章節 ↓</a>' +
-        '<button class="btn-editorial" type="button" id="spotlight-filter-btn">' + (activeFilter === node.id ? "顯示全部日程" : "僅看此章節") + '</button>' +
-      '</div>';
-    document.getElementById("spotlight-filter-btn").addEventListener("click", () => {
-      setFilter(activeFilter === node.id ? "all" : node.id);
-    });
-  };
-
-  const selectDial = (id, scrollToTarget) => {
-    activeDial = id;
-    renderCompass();
-    if (activeFilter !== "all" && activeFilter !== id) {
-      setFilter(id);
-    }
-    if (scrollToTarget) {
-      const target = document.getElementById("sec-" + id);
-      if (target) target.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
   const renderTabs = () => {
     const tabs = [
       { id: "all", label: "全覽" },
-      ...dialNodes.map((n) => ({ id: n.id, label: n.id === "overview" ? "總覽行前" : (n.id === "phrases" ? "韓文複製" : n.label) }))
+      { id: "overview", label: "總覽行前" },
+      ...trip.days.map((d) => ({ id: d.id, label: d.short })),
+      { id: "dining", label: "餐廳總覽" },
+      { id: "phrases", label: "韓文複製" }
     ];
     const nav = document.getElementById("day-tabs");
     nav.innerHTML = tabs.map((t) => '<button class="day-tab" type="button" data-filter="' + esc(t.id) + '" aria-pressed="' + (activeFilter === t.id) + '">' + esc(t.label) + '</button>').join("");
     nav.querySelectorAll(".day-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const f = btn.getAttribute("data-filter");
-        setFilter(f);
-        if (f !== "all") {
-          activeDial = f;
-          renderCompass();
-        }
-      });
+      btn.addEventListener("click", () => setFilter(btn.getAttribute("data-filter")));
     });
   };
 
   const setFilter = (id) => {
     activeFilter = id;
     renderTabs();
-    renderSpotlight(dialNodes.find((n) => n.id === activeDial) || dialNodes[0]);
+    renderShelf();
     applyVisibility();
   };
 
@@ -1787,9 +2040,40 @@ tbody tr:hover {
       );
     }).join("");
 
+    const diningHtml =
+      '<section class="section-block" id="sec-dining" data-section="dining">' +
+        '<div class="section-head"><div class="section-num">06</div><div class="section-title-wrap"><h2>餐廳總覽<span>DINING GUIDE · 8 PAX</span></h2></div></div>' +
+        '<p class="section-lead">依五日行程順序整理之正餐、咖啡與備案店家資訊，含預約電話、參考價位與快速導航。</p>' +
+        '<div class="dining-grid">' +
+          trip.restaurants.map((r) => {
+            const isPriority = r.tag.includes("預約") || r.tag.includes("主選") || r.tag.includes("訂位");
+            const naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(r.krName);
+            return (
+              '<article class="dining-card' + (isPriority ? ' is-priority' : '') + '">' +
+                '<div class="dining-top"><span class="dining-day">' + esc(r.day) + ' · ' + esc(r.area) + '</span><span class="dining-tag">' + esc(r.tag) + '</span></div>' +
+                '<div class="dining-title"><h3>' + esc(r.name) + '</h3><div class="dining-kr">' + esc(r.krName) + '</div></div>' +
+                '<div class="dining-meta">' +
+                  '<span><strong>位置：</strong>' + esc(r.address) + '</span>' +
+                  (r.phone ? '<span><strong>電話：</strong><a href="tel:' + esc(r.phone) + '">' + esc(r.phone) + '</a></span>' : '') +
+                  (r.price ? '<span><strong>價位／特色：</strong>' + esc(r.price) + '</span>' : '') +
+                '</div>' +
+                '<p class="dining-note">' + esc(r.note) + '</p>' +
+                '<div class="dining-foot">' +
+                  '<div class="dining-links">' +
+                    '<a href="' + esc(r.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>' +
+                    '<a href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer">Naver 地圖 ↗</a>' +
+                  '</div>' +
+                  '<button class="copy-btn" type="button" data-copy="' + esc(r.krName) + '">複製韓文店名</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join("") +
+        '</div>' +
+      '</section>';
+
     const phrasesHtml =
       '<section class="section-block" id="sec-phrases" data-section="phrases">' +
-        '<div class="section-head"><div class="section-num">06</div><div class="section-title-wrap"><h2>常用韓文與叫車複製<span>KOREAN PHRASES &amp; ADDRESSES</span></h2></div></div>' +
+        '<div class="section-head"><div class="section-num">07</div><div class="section-title-wrap"><h2>常用韓文與叫車複製<span>KOREAN PHRASES &amp; ADDRESSES</span></h2></div></div>' +
         '<div class="phrase-grid">' +
           trip.phrases.map((p) =>
             '<div class="phrase-card">' +
@@ -1801,7 +2085,7 @@ tbody tr:hover {
         '</div>' +
       '</section>';
 
-    root.innerHTML = overviewHtml + daysHtml + phrasesHtml;
+    root.innerHTML = overviewHtml + daysHtml + diningHtml + phrasesHtml;
 
     trip.days.forEach((d) => initDayMap(d));
 
@@ -1888,7 +2172,7 @@ tbody tr:hover {
       });
     }
 
-    root.querySelectorAll(".copy-btn").forEach((btn) => {
+    root.querySelectorAll(".copy-btn[data-copy]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const text = btn.getAttribute("data-copy");
         try {
@@ -1933,7 +2217,7 @@ tbody tr:hover {
     applyVisibility();
   });
 
-  renderCompass();
+  renderShelf();
   renderTabs();
   renderContent();
   applyVisibility();

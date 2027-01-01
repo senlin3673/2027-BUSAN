@@ -285,6 +285,116 @@
       "notes": []
     }
   ],
+  "restaurants": [
+    {
+      "day": "Day 1 · 1/30 六 21:30",
+      "area": "西面",
+      "name": "密陽血腸豬肉湯飯",
+      "krName": "밀양순대돼지국밥",
+      "tag": "晚餐",
+      "phone": "",
+      "price": "",
+      "address": "西面站商圈（近飯店）",
+      "note": "想吃清淡可點原味，步行前往。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B0%80%EC%96%91%EC%88%9C%EB%8C%80%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4"
+    },
+    {
+      "day": "Day 2 · 1/31 日 11:50",
+      "area": "南浦洞",
+      "name": "札嘎其市場 帝王蟹",
+      "krName": "자갈치시장 킹크랩",
+      "tag": "午餐",
+      "phone": "",
+      "price": "現場秤重詢價",
+      "address": "札嘎其市場 1 樓選購・2 樓料理",
+      "note": "預留約 2 小時；8 人以合計 5～6 公斤詢價，核對單價、秤重、清蒸費與開桌費。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jagalchi+Market+Busan"
+    },
+    {
+      "day": "Day 2 · 1/31 日 19:10",
+      "area": "西面",
+      "name": "福順豬肋排 西面店",
+      "krName": "복순쪽갈비 서면점",
+      "tag": "主選晚餐",
+      "phone": "",
+      "price": "原味・醬油・辣醬",
+      "address": "부산 부산진구 중앙대로691번가길 5 1층",
+      "note": "週日 15:30～00:00。採現場平板候位，18:00 回西面時可先派人抽兩桌各 4 人；可搭配奶油義大利麵。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B3%B5%EC%88%9C%EC%AA%BD%EA%B0%88%EB%B9%84+%EC%84%9C%EB%A9%B4%EC%A0%90"
+    },
+    {
+      "day": "Day 2 · 1/31 日 19:10",
+      "area": "西面",
+      "name": "螞蟻家 西面店",
+      "krName": "개미집 서면",
+      "tag": "晚餐備案",
+      "phone": "",
+      "price": "",
+      "address": "西面商圈",
+      "note": "章魚牛腸蝦仁鍋，可分兩桌點不同辣度；福順候位逾 30 分鐘時改吃此店。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EA%B0%9C%EB%AF%B8%EC%A7%91+%EC%84%9C%EB%A9%B4"
+    },
+    {
+      "day": "Day 3 · 2/01 一 13:00",
+      "area": "萇山／海雲台",
+      "name": "明倫進士排骨 海雲台店",
+      "krName": "명륜진사갈비 해운대",
+      "tag": "午餐・可訂位",
+      "phone": "051-703-0674",
+      "price": "成人參考價 ₩21,900",
+      "address": "萇山站附近",
+      "note": "燒肉吃到飽；訂位詢問能否安排兩桌各 4 人。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84+%ED%95%B4%EC%9A%B4%EB%8C%80"
+    },
+    {
+      "day": "Day 3 · 2/01 一 15:00",
+      "area": "Marine City",
+      "name": "MOMOS 咖啡 Marine City",
+      "krName": "모모스커피 마린시티",
+      "tag": "下午茶",
+      "phone": "",
+      "price": "",
+      "address": "Marine City 沿海區",
+      "note": "喝咖啡或買豆子、耳掛包，之後沿海散步。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MOMOS+Coffee+Marine+City+Busan"
+    },
+    {
+      "day": "Day 3 · 2/01 一 18:30",
+      "area": "廣安里",
+      "name": "VONS Chicken 海景炸雞",
+      "krName": "본스치킨 광안리",
+      "tag": "主選晚餐",
+      "phone": "051-757-7525",
+      "price": "先點 3 份分享",
+      "address": "廣安里海灘旁",
+      "note": "訂位詢問能否安排兩桌靠窗看大橋夜景；備案為八道炸雞（팔도실비집）。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=VONS+Chicken+Gwangalli+Busan"
+    },
+    {
+      "day": "Day 4 · 2/02 二 11:30",
+      "area": "海雲台市場",
+      "name": "海雲台市場 尚國家",
+      "krName": "상국이네김밥 해운대",
+      "tag": "午餐輕食",
+      "phone": "",
+      "price": "",
+      "address": "海雲台傳統市場內",
+      "note": "分享辣炒年糕、魚板及飯捲，午餐吃輕些以留肚子給晚餐紅蟹。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%EA%B5%AD%EC%9D%B4%EB%84%A4%EA%B9%80%EB%B0%A5+%ED%95%B4%EC%9A%B4%EB%8C%80"
+    },
+    {
+      "day": "Day 4 · 2/02 二 18:45",
+      "area": "沙上",
+      "name": "大蟹 1 番地 紅蟹吃到飽",
+      "krName": "대게1번지 사상",
+      "tag": "需預約晚餐",
+      "phone": "010-3222-5276",
+      "price": "參考價每人 ₩38,000",
+      "address": "부산 사상구 광장로93번길 51",
+      "note": "務必事先預約兩桌各 4 人，並確認紅蟹供貨與最晚入場時間；用餐約 2 小時。",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EA%B2%8C1%EB%B2%88%EC%A7%80+%EC%82%AC%EC%83%81"
+    }
+  ],
   "phrases": [
     { "label": "飯店地址（SOTA 西面）", "kr": "부산 부산진구 중앙대로 654", "note": "k.ride 叫車貼上用" },
     { "label": "地鐵凡內谷站", "kr": "범내골역", "note": "1 號線，6 號出口附近有電梯" },
