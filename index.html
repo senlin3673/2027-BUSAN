@@ -1196,8 +1196,8 @@ tbody tr:hover {
     },
     {
       "id": "prep-confirm",
-      "title": "確認營業與餐廳訂位",
-      "detail": "確認週日棉被店與樂天超市是否營業。先詢問燒肉、炸雞及紅蟹店能否安排兩桌各 4 人，並確認紅蟹供貨與最晚入場。"
+      "title": "預約餐廳與確認週日營業",
+      "detail": "預約 2/2 18:45 沙上大蟹 1 番地紅蟹吃到飽（010-3222-5276，8 人兩桌各 4 人，確認紅蟹供貨與最晚入場）；同步詢問燒肉、炸雞兩桌訂位，並確認週日棉被店與樂天超市是否營業。"
     },
     {
       "id": "prep-transfer",
@@ -1393,7 +1393,7 @@ tbody tr:hover {
         { "time": "15:50", "plan": "海岸列車回尾浦", "note": "依班次調整。若等太久，直接搭車去萇山站" },
         { "time": "16:30", "plan": "尾浦搭車到中洞站", "note": "2 號線往梁山方向直達沙上，預留 90 分鐘" },
         { "time": "18:00", "plan": "沙上站集合", "note": "早到才逛 Apple Outlet，18:30 前往餐廳" },
-        { "time": "18:45", "plan": "大蟹 1 番地紅蟹吃到飽", "note": "約 2 小時，餐後搭車返飯店整理行李" }
+        { "time": "18:45", "plan": "大蟹 1 番地紅蟹吃到飽（需預約）", "note": "約 2 小時，已預約兩桌各 4 人（010-3222-5276），餐後搭車返飯店整理行李" }
       ],
       "routeStops": [
         { "name": "SEA LIFE 水族館", "time": "10:00", "transit": "海雲台站 3/5 號出口步行 10 分", "lat": 35.1592, "lng": 129.1609, "query": "SEA LIFE Busan Aquarium" },
@@ -1414,9 +1414,10 @@ tbody tr:hover {
       ],
       "notes": [
         {
-          "heading": "紅蟹餐廳聯絡與位置",
+          "heading": "紅蟹餐廳聯絡與預約提醒",
           "body": [
-            "紅蟹 010-3222-5276 ｜ 부산 사상구 광장로93번길 51 ｜ 參考價每人 ₩38,000。"
+            "紅蟹 010-3222-5276 ｜ 부산 사상구 광장로93번길 51 ｜ 參考價每人 ₩38,000。",
+            "務必事先預約 2/2（二）18:45 兩桌各 4 人，並確認當日紅蟹供貨與最晚入場時間。"
           ]
         }
       ]
@@ -1712,6 +1713,10 @@ tbody tr:hover {
                 return '<li class="check-item' + (done ? ' is-done' : '') + '"><input type="checkbox" data-check="' + esc(t.id) + '"' + (done ? ' checked' : '') + '><div><strong>' + (i + 1) + '. ' + esc(t.title) + '</strong><span>' + esc(t.detail) + '</span></div></li>';
               }).join("") +
             '</ul>' +
+            '<div class="link-strip">' +
+              '<button class="copy-btn" type="button" id="ics-crab-btn">加入行事曆提醒：紅蟹預約</button>' +
+              '<button class="copy-btn" type="button" id="ics-capsule-btn">加入行事曆提醒：1/5 膠囊搶票</button>' +
+            '</div>' +
           '</div>' +
         '</div>' +
         '<div class="card">' +
@@ -1827,6 +1832,61 @@ tbody tr:hover {
         cb.closest(".check-item").classList.toggle("is-done", cb.checked);
       });
     });
+
+    const downloadIcs = (filename, title, startUtc, endUtc, desc) => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//2027-BUSAN//Travel//ZH",
+        "BEGIN:VEVENT",
+        "UID:" + filename + "@2027-busan",
+        "DTSTAMP:20270101T000000Z",
+        "DTSTART:" + startUtc,
+        "DTEND:" + endUtc,
+        "SUMMARY:" + title,
+        "DESCRIPTION:" + desc,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT30M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:" + title,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    const crabBtn = document.getElementById("ics-crab-btn");
+    if (crabBtn) {
+      crabBtn.addEventListener("click", () => {
+        downloadIcs(
+          "busan-crab-reservation.ics",
+          "預約釜山沙上紅蟹吃到飽（大蟹1番地）",
+          "20270102T030000Z",
+          "20270102T033000Z",
+          "預約 2/2（二）18:45 兩桌各 4 人，電話 010-3222-5276，確認紅蟹供貨與最晚入場。"
+        );
+      });
+    }
+
+    const capsuleBtn = document.getElementById("ics-capsule-btn");
+    if (capsuleBtn) {
+      capsuleBtn.addEventListener("click", () => {
+        downloadIcs(
+          "busan-capsule-booking.ics",
+          "搶訂釜山天空膠囊列車（2/2 14:30）",
+          "20270104T220000Z",
+          "20270104T223000Z",
+          "台灣時間 1/5 06:00 查看 Blueline Park 官網，訂 2/2 尾浦往青沙浦 14:30 同時段兩車（每車 4 人）。"
+        );
+      });
+    }
 
     root.querySelectorAll(".copy-btn").forEach((btn) => {
       btn.addEventListener("click", async () => {
