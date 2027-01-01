@@ -1,0 +1,252 @@
+{
+  "id": "busan-2027",
+  "issue": "第 01 輯",
+  "series": "BUSAN / 2027",
+  "title": "釜山五天四夜",
+  "subtitle": "8 人自由行",
+  "dateRange": "2027.01.30 — 02.03",
+  "tagline": "2027 年 1 月 30 日（六）至 2 月 3 日（三） · 全程住西面，四天早餐在飯店享用。",
+  "hotel": {
+    "name": "SOTA 套房釜山西面",
+    "krName": "쏘타스위트 부산 서면",
+    "address": "부산 부산진구 중앙대로 654",
+    "subway": "靠近地鐵 1 號線凡內谷站（범내골역）",
+    "links": [
+      { "label": "飯店導航", "url": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon+%EB%B6%80%EC%82%B0+%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC+%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C+654" },
+      { "label": "金海機場國際航廈", "url": "https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport" }
+    ]
+  },
+  "flights": [
+    { "dir": "去程", "code": "BX586", "route": "高雄 15:00 → 釜山 18:25" },
+    { "dir": "回程", "code": "BX585", "route": "釜山 12:00 → 高雄 14:00" }
+  ],
+  "flightNote": "航班依提供的訂位資料，各地均用當地時間。韓國比台灣快 1 小時。",
+  "overview": [
+    { "date": "1/30 六", "day": "高雄出發、金海機場換錢", "night": "輕軌轉地鐵入住、密陽豬肉湯飯" },
+    { "date": "1/31 日", "day": "松島纜車、札嘎其帝王蟹", "night": "南浦洞採購後回西面，螞蟻家、教保文庫" },
+    { "date": "2/01 一", "day": "滑車 5 趟、明倫進士燒肉", "night": "MOMOS 咖啡、廣安里炸雞看夜景" },
+    { "date": "2/02 二", "day": "水族館、展望台、海岸鐵道", "night": "沙上紅蟹吃到飽，視時間逛 Outlet" },
+    { "date": "2/03 三", "day": "飯店早餐、包車赴機場", "night": "14:00 抵達高雄（台灣時間）" }
+  ],
+  "prepTasks": [
+    {
+      "id": "prep-capsule",
+      "title": "膠囊列車優先訂位",
+      "detail": "優先訂 2/2 尾浦往青沙浦，14:30 同時段兩車，每車 4 人。依每週二開放四週後票券的規則推算，1/5（二）台灣時間 06:00 查看官網，實際以售票日曆為準。"
+    },
+    {
+      "id": "prep-confirm",
+      "title": "確認營業與餐廳訂位",
+      "detail": "確認週日棉被店與樂天超市是否營業。先詢問燒肉、炸雞及紅蟹店能否安排兩桌各 4 人，並確認紅蟹供貨與最晚入場。"
+    },
+    {
+      "id": "prep-transfer",
+      "title": "預約送機與託運核對",
+      "detail": "預約 2/3 早上 08:00 送機，告知 8 人、行李件數及棉被袋數，核對託運額度。"
+    }
+  ],
+  "tickets": {
+    "summary": "BIG 3 每人 ₩45,000，選 X the SKY（A）、松島纜車與海岸列車（B）。另購滑車 5 趟每人 ₩42,000、膠囊列車兩車共 ₩120,000。三項合計每人 ₩102,000，8 人 ₩816,000，未含水族館。購票前重查 2027 年方案及車廂限制。",
+    "items": [
+      { "name": "BIG 3（X the SKY + 松島纜車 + 海岸列車）", "perPerson": "₩45,000", "group": "₩360,000" },
+      { "name": "Skyline Luge 滑車 5 趟", "perPerson": "₩42,000", "group": "₩336,000" },
+      { "name": "天空膠囊列車（兩車共 8 人）", "perPerson": "₩15,000", "group": "₩120,000" }
+    ],
+    "totalPerPerson": "₩102,000",
+    "totalGroup": "₩816,000",
+    "links": [
+      { "label": "周遊券", "url": "https://www.visitbusanpass.com/" },
+      { "label": "膠囊列車", "url": "https://www.bluelinepark.com/eng/mapList" },
+      { "label": "滑車票價", "url": "https://www.skylineluge.kr/en/busan/" },
+      { "label": "水族館", "url": "https://www.visitsealife.com/busan/en/" }
+    ]
+  },
+  "days": [
+    {
+      "id": "day1",
+      "num": "01",
+      "short": "1/30",
+      "weekday": "六",
+      "title": "抵達釜山，入住西面",
+      "lead": "午後自高雄出發，晚間輕軌轉地鐵入住西面 SOTA，步行享用熱騰騰的密陽血腸豬肉湯飯。",
+      "schedule": [
+        { "time": "12:30", "plan": "高雄小港機場集合", "note": "15:00 搭 BX586 出發" },
+        { "time": "18:25", "plan": "抵達金海機場", "note": "入境、領行李後全員集合" },
+        { "time": "19:30", "plan": "步行至輕軌機場站", "note": "1 樓 1 號出口附近 Money Box 換韓元" },
+        { "time": "20:00", "plan": "每人一張交通卡", "note": "建議先儲值 ₩20,000，之後按需加值" },
+        { "time": "20:10", "plan": "機場站 → 沙上 → 西面", "note": "輕軌往沙上，轉 2 號線往萇山" },
+        { "time": "21:10", "plan": "抵達 SOTA、辦理入住", "note": "先放行李，再步行去吃晚餐" },
+        { "time": "21:30", "plan": "密陽血腸豬肉湯飯", "note": "밀양순대돼지국밥，想吃清淡可點原味" }
+      ],
+      "links": [
+        { "label": "Money Box", "url": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
+        { "label": "西面飯店", "url": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
+        { "label": "密陽豬肉湯飯", "url": "https://www.google.com/maps/search/?api=1&query=%EB%B0%80%EC%96%91%EC%88%9C%EB%8C%80%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4" }
+      ],
+      "notes": [
+        {
+          "heading": "帶大型行李時怎麼走",
+          "body": [
+            "西面站步行至飯店約 12～18 分鐘。若行李多，在西面轉 1 號線往多大浦海水浴場，下一站凡內谷下車，找 6 號出口附近電梯，步行約 5～8 分鐘到飯店。",
+            "換錢所目前公告每日 06:00～21:00。若班機延誤，先用預備韓元搭車，隔天再換錢。"
+          ]
+        },
+        {
+          "heading": "8 人搭計程車｜兩組各 4 人",
+          "body": [
+            "出發前由兩位組長各自安裝 k.ride、註冊並綁卡。叫車時貼上相同韓文地名，確認地圖上的上下車點，各叫一台一般車，核對車牌後上車。大件購物袋多時改叫三台。"
+          ],
+          "links": [
+            { "label": "k.ride 中文官網", "url": "https://www.kride.com/" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day2",
+      "num": "02",
+      "short": "1/31",
+      "weekday": "日",
+      "title": "松島海景與南浦洞採購",
+      "lead": "上午搭纜車，中午吃帝王蟹，下午沿著市場與商圈一路逛到樂天超市。",
+      "schedule": [
+        { "time": "08:00", "plan": "飯店早餐", "note": "09:15 分兩車出發，約 25～40 分鐘" },
+        { "time": "10:00", "plan": "松島海上纜車來回", "note": "BIG 3 第 1 站。先問水晶車廂能否兌換" },
+        { "time": "11:30", "plan": "下站出發往札嘎其市場", "note": "約 3～4 公里，兩車共抓 ₩14,000～20,000" },
+        { "time": "11:50", "plan": "帝王蟹午餐", "note": "一樓選購，二樓料理，預留約 2 小時" },
+        { "time": "13:40", "plan": "BIFF 廣場", "note": "步行前往，可買堅果糖餅" },
+        { "time": "14:00", "plan": "國際市場寢具街", "note": "預留 60～90 分鐘比價、壓縮及秤重" },
+        { "time": "15:30", "plan": "南浦洞、光復路", "note": "逛街或找咖啡店休息" },
+        { "time": "16:30", "plan": "樂天超市光復店", "note": "18:00 左右搭車回飯店放戰利品" },
+        { "time": "19:10", "plan": "螞蟻家西面店", "note": "章魚牛腸蝦仁鍋，可分兩桌點不同辣度" },
+        { "time": "20:15", "plan": "教保文庫釜山店", "note": "中央大路 658 號，逛約 45 分鐘後回飯店" }
+      ],
+      "links": [
+        { "label": "纜車下站", "url": "https://www.google.com/maps/search/?api=1&query=Songdo+Marine+Cable+Car+Busan" },
+        { "label": "札嘎其市場", "url": "https://www.google.com/maps/search/?api=1&query=Jagalchi+Market+Busan" },
+        { "label": "BIFF 廣場", "url": "https://www.google.com/maps/search/?api=1&query=BIFF+Square+Busan" },
+        { "label": "樂天超市", "url": "https://www.google.com/maps/search/?api=1&query=Lotte+Mart+Gwangbok+Busan" },
+        { "label": "螞蟻家", "url": "https://www.google.com/maps/search/?api=1&query=%EA%B0%9C%EB%AF%B8%EC%A7%91+%EC%84%9C%EB%A9%B4" },
+        { "label": "教保文庫", "url": "https://www.google.com/maps/search/?api=1&query=%EA%B5%90%EB%B3%B4%EB%AC%B8%EA%B3%A0+%EB%B6%80%EC%82%B0%EC%A0%90" }
+      ],
+      "notes": [
+        {
+          "heading": "帝王蟹先問總價",
+          "body": [
+            "8 人可先以合計 5～6 公斤詢價，核對每公斤單價、秤重、清蒸費與 8 人開桌費後再決定。"
+          ],
+          "copyPhrase": "저희는 8명이에요. 킹크랩 5~6kg에 찜 비용과 상차림 비용까지 총 얼마예요?"
+        },
+        {
+          "heading": "週日買棉被｜先確認開店再走過去",
+          "body": [
+            "五福寢具 오복침구 國際市場 2 街 29 號 ｜ 051-246-2480",
+            "藝珠寢具 예주이불 國際市場 2 街 6 號 ｜ 可先詢問真空壓縮與秤重。",
+            "出發前確認週日店休及超市公告。帶家中被子尺寸，以公分比對。若兩店都休息，想買的人可在週一早餐後先到釜山鎮市場地下 1 樓，從凡內谷搭 1 號線一站至凡一站，再搭車去滑車場會合。若時間不夠，優先保留 13:00 燒肉。"
+          ],
+          "links": [
+            { "label": "五福寢具", "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%A4%EB%B3%B5%EC%B9%A8%EA%B5%AC+%EB%B6%80%EC%82%B0" },
+            { "label": "藝珠寢具", "url": "https://www.google.com/maps/search/?api=1&query=%EC%98%88%EC%A3%BC%EC%9D%B4%EB%B6%88+%EB%B6%80%EC%82%B0" },
+            { "label": "備案：釜山鎮市場", "url": "https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%A7%84%EC%8B%9C%EC%9E%A5" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day3",
+      "num": "03",
+      "short": "2/01",
+      "weekday": "一",
+      "title": "滑車、海景咖啡與廣安里",
+      "lead": "早晨前往機張體驗五趟斜坡滑車，午後燒肉補給與海景咖啡散步，夜晚在廣安里大橋下吃炸雞。",
+      "schedule": [
+        { "time": "07:45", "plan": "飯店早餐", "note": "09:00 兩台車往機張，約 40～65 分鐘" },
+        { "time": "10:00", "plan": "Skyline Luge 滑車 5 趟", "note": "另購票，備防風手套，遇強風先查營運" },
+        { "time": "12:30", "plan": "搭車到萇山站附近", "note": "兩車約 15～25 分鐘，保留集合時間" },
+        { "time": "13:00", "plan": "明倫進士排骨海雲台店", "note": "燒肉吃到飽，成人參考價 ₩21,900" },
+        { "time": "14:30", "plan": "搭車往 Marine City", "note": "約 15～25 分鐘" },
+        { "time": "15:00", "plan": "MOMOS 咖啡", "note": "喝咖啡或買豆子、耳掛包，之後沿海散步" },
+        { "time": "17:00", "plan": "兩車前往廣安里", "note": "約 15～30 分鐘，先看海灘與大橋夜景" },
+        { "time": "18:30", "plan": "VONS Chicken 海景炸雞", "note": "先點 3 份分享，餐後搭車回西面" }
+      ],
+      "links": [
+        { "label": "滑車場", "url": "https://www.google.com/maps/search/?api=1&query=Skyline+Luge+Busan" },
+        { "label": "明倫進士", "url": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84+%ED%95%B4%EC%9A%B4%EB%8C%80" },
+        { "label": "MOMOS", "url": "https://www.google.com/maps/search/?api=1&query=MOMOS+Coffee+Marine+City+Busan" },
+        { "label": "VONS", "url": "https://www.google.com/maps/search/?api=1&query=VONS+Chicken+Gwangalli+Busan" },
+        { "label": "備案八道炸雞", "url": "https://www.google.com/maps/search/?api=1&query=%ED%8C%94%EB%8F%84%EC%8B%A4%EB%B9%84%EC%A7%91+%EA%B4%91%EC%95%88%EB%A6%AC" }
+      ],
+      "notes": [
+        {
+          "heading": "訂位電話與座位提醒",
+          "body": [
+            "燒肉 051-703-0674 ｜ 炸雞 051-757-7525，訂位時詢問能否安排兩桌靠窗。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day4",
+      "num": "04",
+      "short": "2/02",
+      "weekday": "二",
+      "title": "海雲台沿岸與沙上紅蟹",
+      "lead": "從海底世界、高空展望台到天空膠囊與海岸列車，傍晚直達沙上享用紅蟹吃到飽。",
+      "schedule": [
+        { "time": "07:45", "plan": "飯店早餐，08:45 出發", "note": "西面搭 2 號線至海雲台，3 或 5 號出口" },
+        { "time": "10:00", "plan": "SEA LIFE 水族館", "note": "步行約 10 分鐘，預留 80 分鐘參觀" },
+        { "time": "11:30", "plan": "海雲台市場尚國家", "note": "分享辣炒年糕、魚板及飯捲，午餐吃輕些" },
+        { "time": "12:30", "plan": "BUSAN X the SKY", "note": "BIG 3 第 2 站，約 13:30 離開" },
+        { "time": "13:50", "plan": "尾浦站報到", "note": "詢問 BIG 3 第 3 站海岸列車回程換票" },
+        { "time": "14:30", "plan": "天空膠囊列車往青沙浦", "note": "兩台 4 人座，抵達後短暫散步" },
+        { "time": "15:50", "plan": "海岸列車回尾浦", "note": "依班次調整。若等太久，直接搭車去萇山站" },
+        { "time": "16:30", "plan": "尾浦搭車到中洞站", "note": "2 號線往梁山方向直達沙上，預留 90 分鐘" },
+        { "time": "18:00", "plan": "沙上站集合", "note": "早到才逛 Apple Outlet，18:30 前往餐廳" },
+        { "time": "18:45", "plan": "大蟹 1 番地紅蟹吃到飽", "note": "約 2 小時，餐後搭車返飯店整理行李" }
+      ],
+      "links": [
+        { "label": "水族館", "url": "https://www.google.com/maps/search/?api=1&query=SEA+LIFE+Busan+Aquarium" },
+        { "label": "尚國家", "url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%EA%B5%AD%EC%9D%B4%EB%84%A4%EA%B9%80%EB%B0%A5+%ED%95%B4%EC%9A%B4%EB%8C%80" },
+        { "label": "展望台", "url": "https://www.google.com/maps/search/?api=1&query=BUSAN+X+the+SKY" },
+        { "label": "尾浦站", "url": "https://www.google.com/maps/search/?api=1&query=Blueline+Park+Mipo+Station" },
+        { "label": "Outlet", "url": "https://www.google.com/maps/search/?api=1&query=Apple+Outlet+Sasang+Busan" },
+        { "label": "紅蟹店", "url": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EA%B2%8C1%EB%B2%88%EC%A7%80+%EC%82%AC%EC%83%81" }
+      ],
+      "notes": [
+        {
+          "heading": "紅蟹餐廳聯絡與位置",
+          "body": [
+            "紅蟹 010-3222-5276 ｜ 부산 사상구 광장로93번길 51 ｜ 參考價每人 ₩38,000。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day5",
+      "num": "05",
+      "short": "2/03",
+      "weekday": "三",
+      "title": "回程早晨",
+      "lead": "從容享用最後一次飯店早餐後包車前往金海機場，午後返抵高雄。",
+      "schedule": [
+        { "time": "06:45", "plan": "起床、收好行李", "note": "前晚先秤重，確認飯店早餐開始時間" },
+        { "time": "07:00", "plan": "飯店早餐、退房", "note": "若供餐較晚，事先詢問能否外帶" },
+        { "time": "08:00", "plan": "飯店門口集合出發", "note": "預約接送，目標 09:00 抵達國際航廈" },
+        { "time": "12:00", "plan": "BX585 起飛", "note": "台灣時間 14:00 抵達高雄" }
+      ],
+      "links": [
+        { "label": "金海機場國際航廈", "url": "https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport" }
+      ],
+      "notes": []
+    }
+  ],
+  "phrases": [
+    { "label": "飯店地址（SOTA 西面）", "kr": "부산 부산진구 중앙대로 654", "note": "k.ride 叫車貼上用" },
+    { "label": "地鐵凡內谷站", "kr": "범내골역", "note": "1 號線，6 號出口附近有電梯" },
+    { "label": "密陽血腸豬肉湯飯", "kr": "밀양순대돼지국밥", "note": "Day 1 晚餐" },
+    { "label": "帝王蟹 8 人詢價", "kr": "저희는 8명이에요. 킹크랩 5~6kg에 찜 비용과 상차림 비용까지 총 얼마예요?", "note": "札嘎其一樓選購時出示" },
+    { "label": "五福寢具（國際市場）", "kr": "오복침구", "note": "國際市場 2 街 29 號 · 051-246-2480" },
+    { "label": "藝珠寢具（國際市場）", "kr": "예주이불", "note": "國際市場 2 街 6 號" },
+    { "label": "大蟹 1 番地（沙上）", "kr": "부산 사상구 광장로93번길 51", "note": "Day 4 紅蟹吃到飽 · 010-3222-5276" }
+  ]
+}
