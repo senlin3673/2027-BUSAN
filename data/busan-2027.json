@@ -82,8 +82,8 @@
       "title": "抵達釜山，入住西面",
       "tldr": "台北組 BX572（17:00 抵）與高雄組 BX586（18:25 抵）於金海會合，搭 8 人包車直達 SOTA（約 ₩170,000），放行李後吃密陽豬肉湯飯。",
       "routeFlow": [
-        { "label": "TPE 13:25 / KHH 15:00", "line": "taxi" },
-        { "label": "金海機場會合（8 人包車）", "line": "walk" },
+        { "label": "TPE 13:25 / KHH 15:00", "line": "" },
+        { "label": "金海機場會合", "line": "taxi" },
         { "label": "SOTA 套房西面", "line": "walk" },
         { "label": "密陽湯飯", "line": "" }
       ],
@@ -97,17 +97,17 @@
       "schedule": [
         { "time": "13:25", "plan": "台北組（TPE）BX572 起飛", "note": "桃園出發，韓國時間 17:00 抵達金海機場 PUS（2 小時 35 分）", "tag": "車", "lines": [] },
         { "time": "15:00", "plan": "高雄組（KHH）BX586 起飛", "note": "12:30 小港集合，韓國時間 18:25 抵達金海機場 PUS（2 小時 25 分）", "tag": "車", "lines": [] },
-        { "time": "17:00", "plan": "台北組抵達金海 → 先換錢／買交通卡", "note": "1 樓 1 號出口 Money Box 換韓元（營業至 21:00）並儲值交通卡，等候高雄組會合", "tag": "票", "lines": ["lrt"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
+        { "time": "17:00", "plan": "台北組抵達金海 → 先換錢／買交通卡", "note": "1 樓 1 號出口 Money Box 換韓元（營業至 21:00）並儲值交通卡；出關後可先於航廈咖啡廳或超商休息等候高雄組（約 1.5 小時）", "tag": "票", "lines": ["lrt"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
         { "time": "18:25", "plan": "高雄組抵達金海・兩組會合換錢", "note": "入境領行李、補換韓元與交通卡儲值（限現金 ₩20,000）", "tag": "必", "lines": [] },
+        { "time": "19:30", "plan": "全員確認交通卡與預備現金", "note": "會合後確認包車上車點（1 樓航廈外）", "tag": "票", "lines": [] },
         { "time": "20:00", "plan": "8 人同車包車直達西面 SOTA", "note": "約 ₩170,000（免搬行李轉乘地鐵，車程約 30–40 分）", "tag": "車", "lines": ["taxi"] },
-        { "time": "19:30", "plan": "全員確認交通卡與預備現金", "note": "若台北組已於 17:30 先換好錢，可先幫高雄組確認上車點", "tag": "票", "lines": [] },
-        { "time": "21:10", "plan": "抵達 SOTA 套房、辦理入住", "note": "先放行李再步行去吃晚餐（備案地鐵：沙上轉 2 號線至西面、1 號線凡內谷 6 號出口電梯）", "tag": "必", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
+        { "time": "20:45", "plan": "抵達 SOTA 套房、辦理入住", "note": "先放行李再步行去吃晚餐（備案地鐵：沙上轉 2 號線至西面、1 號線凡內谷 6 號出口電梯）", "tag": "必", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
         { "time": "21:30", "plan": "密陽血腸豬肉湯飯", "note": "밀양순대돼지국밥；原湯不辣，辣醬自加，不吃血腸點純豬肉湯飯（₩10,000–12,000）", "tag": "食", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B0%80%EC%96%91%EC%88%9C%EB%8C%80%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4" }
       ],
       "routeStops": [
         { "name": "金海國際機場", "time": "18:25", "transit": "入境集合", "lat": 35.1796, "lng": 128.9382, "query": "Gimhae International Airport" },
         { "name": "Money Box 機場站", "time": "19:30", "transit": "1 號出口附近換韓元、購交通卡", "lat": 35.1732, "lng": 128.9465, "query": "Money Box Gimhae Airport" },
-        { "name": "SOTA 套房釜山西面", "time": "20:10", "transit": "8 人同車包車直達飯店（約 ₩170,000）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "SOTA 套房釜山西面", "time": "20:00", "transit": "8 人同車包車直達飯店（約 ₩170,000）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
         { "name": "密陽血腸豬肉湯飯", "time": "21:30", "transit": "西面步行前往晚餐", "lat": 35.1558, "lng": 129.0575, "query": "밀양순대돼지국밥 서면" }
       ],
       "notes": [
@@ -317,7 +317,7 @@
       ],
       "brief": {
         "depart": "高雄 08:00 出發（12:00 BX585） · 台北 11:00 退房（15:00 BX575）",
-        "transit": "包車赴機場（約 ₩170,000，依兩組分批時間確認）",
+        "transit": "包車約 ₩170,000（分批建議：台北 4 人改叫 2 台 k.ride 約 ₩45,000–52,000）",
         "dining": "飯店早餐（確認能否外帶）",
         "key": "前晚秤重 · 退稅單先蓋章 · 液體/泡菜全託運"
       },
@@ -338,7 +338,7 @@
         {
           "heading": "台北組（BX575）與高雄組（BX585）分批返台提醒",
           "body": [
-            "兩組起飛相差 3 小時（高雄 12:00、台北 15:00），高雄組 08:00 先行出發，台北組可從容吃完早餐於 11:00 退房前往機場。",
+            "兩組起飛相差 3 小時（高雄 12:00、台北 15:00），高雄組 08:00 先行搭包車出發（約 ₩170,000）；台北組於 11:00 退房後，4 人可直接叫 2 台 k.ride 計程車赴金海機場（兩台合計約 ₩45,000–52,000）或另約送機，時間更彈性。",
             "建議皆於起飛前 3 小時抵達金海機場，預留退稅蓋章、託運秤重與安檢時間。"
           ]
         }

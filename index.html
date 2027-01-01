@@ -240,7 +240,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap: 36px;
   padding: 34px 0 32px;
   border-bottom: 1px solid var(--rule-strong);
-  align-items: end;
+  align-items: start;
 }
 
 .hero-eyebrow {
@@ -282,23 +282,49 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .hero-hl-row {
   display: grid;
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 74px 1fr;
   gap: 12px;
-  padding: 7px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--rule);
-  font-size: 0.83rem;
-  align-items: baseline;
+  align-items: start;
 }
 
-.hero-hl-row strong {
+.hero-hl-day {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-hl-day strong {
   font-family: var(--display);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--vermilion);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
 }
 
-.hero-hl-row span {
+.hero-hl-day span {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.hero-hl-detail {
+  display: grid;
+  gap: 4px;
+}
+
+.hero-hl-route {
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--ink);
+  line-height: 1.45;
+}
+
+.hero-hl-meta {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
 }
 
 .trip-pass {
@@ -1125,13 +1151,6 @@ tbody td {
 @media (min-width: 901px) {
   .dining-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 28px;
-  }
-  .dining-card:last-child:nth-child(odd) .dining-top,
-  .dining-card:last-child:nth-child(odd) .dining-foot {
-    grid-column: 1 / -1;
   }
 }
 
@@ -1463,7 +1482,8 @@ tbody td {
 .fx-result strong {
   display: block;
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
   color: var(--vermilion);
   margin-top: 2px;
 }
@@ -1544,8 +1564,17 @@ tbody td {
     padding-right: 0;
     text-align: center;
   }
-  .trip-pass-grid {
+  .trip-pass-grid, .day-brief-grid {
     grid-template-columns: 1fr;
+  }
+  .hero-hl-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .hero-hl-day {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
   }
   .tl-item {
     grid-template-columns: 52px 1fr;
@@ -1626,12 +1655,42 @@ tbody td {
       <div class="hero-eyebrow">Winter Coastal Dossier · Busan, Korea</div>
       <h2 class="hero-headline">從山海纜車到巷弄湯飯，<br>留五天時間<em>慢慢走。</em></h2>
       <p class="hero-desc">2027 年 1 月 30 日（六）至 2 月 3 日（三），台北、高雄兩批會合入住西面 SOTA 套房，四天飯店早餐。</p>
-      <div class="hero-highlights" aria-label="五日行程精華">
-        <div class="hero-hl-row"><strong>1/30 六</strong><span>桃園 BX572・高雄 BX586 抵金海會合 → 8 人包車入住西面 → 密陽豬肉湯飯</span></div>
-        <div class="hero-hl-row"><strong>1/31 日</strong><span>松島纜車 → 札嘎其帝王蟹 → 國際市場買棉被・樂天超市 → 福順豬肋排</span></div>
-        <div class="hero-hl-row"><strong>2/01 一</strong><span>機張 Skyline 滑車 5 趟 → 明倫進士燒肉 → MOMOS 咖啡 → 廣安里炸雞夜景</span></div>
-        <div class="hero-hl-row"><strong>2/02 二</strong><span>SEA LIFE 水族館 → X the SKY → 天空膠囊・海岸列車 → 沙上紅蟹吃到飽</span></div>
-        <div class="hero-hl-row"><strong>2/03 三</strong><span>高雄組 08:00 赴機場（BX585 12:00）· 台北組 11:00 退房（BX575 15:00）</span></div>
+      <div class="hero-highlights" aria-label="五日簡明行程表">
+        <div class="hero-hl-row">
+          <div class="hero-hl-day"><strong>DAY 01</strong><span>1/30 六</span></div>
+          <div class="hero-hl-detail">
+            <div class="hero-hl-route">桃園 BX572・高雄 BX586 抵金海會合 → 換錢 → 8 人包車直達西面</div>
+            <div class="hero-hl-meta">早：自理 ｜ 午：機上 ｜ 晚：密陽血腸豬肉湯飯 ｜ 宿：SOTA 套房釜山西面</div>
+          </div>
+        </div>
+        <div class="hero-hl-row">
+          <div class="hero-hl-day"><strong>DAY 02</strong><span>1/31 日</span></div>
+          <div class="hero-hl-detail">
+            <div class="hero-hl-route">松島海上纜車 → 札嘎其市場 → BIFF 廣場 → 國際市場寢具街 → 樂天超市 → 教保文庫</div>
+            <div class="hero-hl-meta">早：飯店 ｜ 午：札嘎其帝王蟹 ｜ 晚：福順豬肋排（備案：螞蟻家） ｜ 宿：SOTA 套房釜山西面</div>
+          </div>
+        </div>
+        <div class="hero-hl-row">
+          <div class="hero-hl-day"><strong>DAY 03</strong><span>2/01 一</span></div>
+          <div class="hero-hl-detail">
+            <div class="hero-hl-route">機張 Skyline 滑車 5 趟 → Marine City 沿海散步 → 廣安里海灘大橋夜景</div>
+            <div class="hero-hl-meta">早：飯店 ｜ 午：明倫進士燒肉 ｜ 茶：MOMOS 咖啡 ｜ 晚：VONS 海景炸雞 ｜ 宿：SOTA 套房釜山西面</div>
+          </div>
+        </div>
+        <div class="hero-hl-row">
+          <div class="hero-hl-day"><strong>DAY 04</strong><span>2/02 二</span></div>
+          <div class="hero-hl-detail">
+            <div class="hero-hl-route">SEA LIFE 水族館 → BUSAN X the SKY → 天空膠囊・海岸列車 → 沙上 Apple Outlet</div>
+            <div class="hero-hl-meta">早：飯店 ｜ 午：海雲台市場尚國家 ｜ 晚：大蟹 1 番地紅蟹吃到飽 ｜ 宿：SOTA 套房釜山西面</div>
+          </div>
+        </div>
+        <div class="hero-hl-row">
+          <div class="hero-hl-day"><strong>DAY 05</strong><span>2/03 三</span></div>
+          <div class="hero-hl-detail">
+            <div class="hero-hl-route">退稅與行李託運 → 高雄組 BX585（12:00 飛）／ 台北組 BX575（15:00 飛）</div>
+            <div class="hero-hl-meta">早：飯店 ｜ 午：機場自理 ｜ 晚：溫暖的家</div>
+          </div>
+        </div>
       </div>
     </div>
     <aside class="trip-pass" aria-label="航班與住宿摘要">
@@ -1815,8 +1874,8 @@ tbody td {
       "title": "抵達釜山，入住西面",
       "tldr": "台北組 BX572（17:00 抵）與高雄組 BX586（18:25 抵）於金海會合，搭 8 人包車直達 SOTA（約 ₩170,000），放行李後吃密陽豬肉湯飯。",
       "routeFlow": [
-        { "label": "TPE 13:25 / KHH 15:00", "line": "taxi" },
-        { "label": "金海機場會合（8 人包車）", "line": "walk" },
+        { "label": "TPE 13:25 / KHH 15:00", "line": "" },
+        { "label": "金海機場會合", "line": "taxi" },
         { "label": "SOTA 套房西面", "line": "walk" },
         { "label": "密陽湯飯", "line": "" }
       ],
@@ -1830,17 +1889,17 @@ tbody td {
       "schedule": [
         { "time": "13:25", "plan": "台北組（TPE）BX572 起飛", "note": "桃園出發，韓國時間 17:00 抵達金海機場 PUS（2 小時 35 分）", "tag": "車", "lines": [] },
         { "time": "15:00", "plan": "高雄組（KHH）BX586 起飛", "note": "12:30 小港集合，韓國時間 18:25 抵達金海機場 PUS（2 小時 25 分）", "tag": "車", "lines": [] },
-        { "time": "17:00", "plan": "台北組抵達金海 → 先換錢／買交通卡", "note": "1 樓 1 號出口 Money Box 換韓元（營業至 21:00）並儲值交通卡，等候高雄組會合", "tag": "票", "lines": ["lrt"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
+        { "time": "17:00", "plan": "台北組抵達金海 → 先換錢／買交通卡", "note": "1 樓 1 號出口 Money Box 換韓元（營業至 21:00）並儲值交通卡；出關後可先於航廈咖啡廳或超商休息等候高雄組（約 1.5 小時）", "tag": "票", "lines": ["lrt"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
         { "time": "18:25", "plan": "高雄組抵達金海・兩組會合換錢", "note": "入境領行李、補換韓元與交通卡儲值（限現金 ₩20,000）", "tag": "必", "lines": [] },
+        { "time": "19:30", "plan": "全員確認交通卡與預備現金", "note": "會合後確認包車上車點（1 樓航廈外）", "tag": "票", "lines": [] },
         { "time": "20:00", "plan": "8 人同車包車直達西面 SOTA", "note": "約 ₩170,000（免搬行李轉乘地鐵，車程約 30–40 分）", "tag": "車", "lines": ["taxi"] },
-        { "time": "19:30", "plan": "全員確認交通卡與預備現金", "note": "若台北組已於 17:30 先換好錢，可先幫高雄組確認上車點", "tag": "票", "lines": [] },
-        { "time": "21:10", "plan": "抵達 SOTA 套房、辦理入住", "note": "先放行李再步行去吃晚餐（備案地鐵：沙上轉 2 號線至西面、1 號線凡內谷 6 號出口電梯）", "tag": "必", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
+        { "time": "20:45", "plan": "抵達 SOTA 套房、辦理入住", "note": "先放行李再步行去吃晚餐（備案地鐵：沙上轉 2 號線至西面、1 號線凡內谷 6 號出口電梯）", "tag": "必", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
         { "time": "21:30", "plan": "密陽血腸豬肉湯飯", "note": "밀양순대돼지국밥；原湯不辣，辣醬自加，不吃血腸點純豬肉湯飯（₩10,000–12,000）", "tag": "食", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B0%80%EC%96%91%EC%88%9C%EB%8C%80%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4" }
       ],
       "routeStops": [
         { "name": "金海國際機場", "time": "18:25", "transit": "入境集合", "lat": 35.1796, "lng": 128.9382, "query": "Gimhae International Airport" },
         { "name": "Money Box 機場站", "time": "19:30", "transit": "1 號出口附近換韓元、購交通卡", "lat": 35.1732, "lng": 128.9465, "query": "Money Box Gimhae Airport" },
-        { "name": "SOTA 套房釜山西面", "time": "20:10", "transit": "8 人同車包車直達飯店（約 ₩170,000）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "SOTA 套房釜山西面", "time": "20:00", "transit": "8 人同車包車直達飯店（約 ₩170,000）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
         { "name": "密陽血腸豬肉湯飯", "time": "21:30", "transit": "西面步行前往晚餐", "lat": 35.1558, "lng": 129.0575, "query": "밀양순대돼지국밥 서면" }
       ],
       "notes": [
@@ -2050,7 +2109,7 @@ tbody td {
       ],
       "brief": {
         "depart": "高雄 08:00 出發（12:00 BX585） · 台北 11:00 退房（15:00 BX575）",
-        "transit": "包車赴機場（約 ₩170,000，依兩組分批時間確認）",
+        "transit": "包車約 ₩170,000（分批建議：台北 4 人改叫 2 台 k.ride 約 ₩45,000–52,000）",
         "dining": "飯店早餐（確認能否外帶）",
         "key": "前晚秤重 · 退稅單先蓋章 · 液體/泡菜全託運"
       },
@@ -2071,7 +2130,7 @@ tbody td {
         {
           "heading": "台北組（BX575）與高雄組（BX585）分批返台提醒",
           "body": [
-            "兩組起飛相差 3 小時（高雄 12:00、台北 15:00），高雄組 08:00 先行出發，台北組可從容吃完早餐於 11:00 退房前往機場。",
+            "兩組起飛相差 3 小時（高雄 12:00、台北 15:00），高雄組 08:00 先行搭包車出發（約 ₩170,000）；台北組於 11:00 退房後，4 人可直接叫 2 台 k.ride 計程車赴金海機場（兩台合計約 ₩45,000–52,000）或另約送機，時間更彈性。",
             "建議皆於起飛前 3 小時抵達金海機場，預留退稅蓋章、託運秤重與安檢時間。"
           ]
         }
@@ -2325,7 +2384,7 @@ tbody td {
     const container = document.getElementById("map-" + day.id);
     if (!container || dayMaps.has(day.id)) return;
 
-    const map = L.map(container, { scrollWheelZoom: false });
+    const map = L.map(container, { scrollWheelZoom: false, dragging: !L.Browser.mobile });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap",
       maxZoom: 19
