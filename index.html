@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 :root {
   --washi: #F6F3EB;
@@ -628,6 +629,195 @@ tbody tr:hover {
   font-weight: 500;
 }
 
+.map-guide {
+  margin-top: 22px;
+  background: var(--washi-card);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--indigo);
+}
+
+.map-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--washi);
+}
+
+.map-guide-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--indigo);
+  letter-spacing: 0.08em;
+}
+
+.map-guide-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8125rem;
+}
+
+.map-reset-btn {
+  padding: 4px 12px;
+  border: 1px solid var(--rule-strong);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  min-height: 30px;
+  background: var(--washi-card);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.map-reset-btn:hover {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: var(--washi-card);
+}
+
+.map-guide-body {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  min-height: 330px;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 340px;
+  background: var(--washi-deep);
+  border-right: 1px solid var(--rule);
+  z-index: 1;
+}
+
+.map-stops {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.map-stop-btn {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 0.2s ease;
+}
+
+.map-stop-btn:last-child {
+  border-bottom: 0;
+}
+
+.map-stop-btn:hover,
+.map-stop-btn.is-active {
+  background: var(--indigo-soft);
+}
+
+.map-stop-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--washi-card);
+  font-family: var(--serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.map-stop-btn.is-active .map-stop-num {
+  background: var(--vermilion);
+}
+
+.map-stop-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.map-stop-transit {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.map-stop-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--indigo);
+  white-space: nowrap;
+}
+
+.map-pin-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #264653;
+  color: #FAF8F2;
+  border: 2px solid #FAF8F2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  font-family: "Noto Serif TC", serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-pin-icon.is-active {
+  background: #B83B2A;
+  transform: scale(1.12);
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--washi-card);
+  color: var(--ink);
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 6px 20px rgba(30, 30, 30, 0.16);
+}
+
+.leaflet-popup-tip {
+  background: var(--washi-card);
+}
+
+.popup-card {
+  font-family: var(--sans);
+  min-width: 170px;
+}
+
+.popup-card strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  color: var(--indigo);
+  margin-bottom: 3px;
+}
+
+.popup-card p {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.popup-links {
+  display: flex;
+  gap: 10px;
+  font-size: 0.76rem;
+}
+
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -802,8 +992,16 @@ tbody tr:hover {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .two-col, .notes-grid, .phrase-grid {
+  .two-col, .notes-grid, .phrase-grid, .map-guide-body {
     grid-template-columns: 1fr;
+  }
+  .map-canvas {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    height: 290px;
+  }
+  .map-stops {
+    max-height: none;
   }
 }
 
@@ -860,7 +1058,7 @@ tbody tr:hover {
 }
 
 @media print {
-  .nav-bar, .compass-section, .copy-btn, .spotlight-actions {
+  .nav-bar, .compass-section, .copy-btn, .spotlight-actions, .map-canvas, .map-reset-btn {
     display: none !important;
   }
   body {
@@ -872,6 +1070,9 @@ tbody tr:hover {
   }
   .section-block {
     break-inside: avoid;
+  }
+  .map-guide-body {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -1033,6 +1234,13 @@ tbody tr:hover {
         { "time": "21:10", "plan": "抵達 SOTA、辦理入住", "note": "先放行李，再步行去吃晚餐" },
         { "time": "21:30", "plan": "密陽血腸豬肉湯飯", "note": "밀양순대돼지국밥，想吃清淡可點原味" }
       ],
+      "routeStops": [
+        { "name": "金海國際機場", "time": "18:25", "transit": "入境集合", "lat": 35.1796, "lng": 128.9382, "query": "Gimhae International Airport" },
+        { "name": "Money Box 機場站", "time": "19:30", "transit": "1 號出口附近換韓元、購交通卡", "lat": 35.1732, "lng": 128.9465, "query": "Money Box Gimhae Airport" },
+        { "name": "沙上站轉乘", "time": "20:10", "transit": "輕軌轉地鐵 2 號線", "lat": 35.1627, "lng": 128.9845, "query": "Sasang Station Busan" },
+        { "name": "SOTA 套房釜山西面", "time": "21:10", "transit": "西面步行或轉 1 號線至凡內谷 6 號出口", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "密陽血腸豬肉湯飯", "time": "21:30", "transit": "西面步行前往晚餐", "lat": 35.1558, "lng": 129.0575, "query": "밀양순대돼지국밥 서면" }
+      ],
       "links": [
         { "label": "Money Box", "url": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
         { "label": "西面飯店", "url": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
@@ -1075,6 +1283,15 @@ tbody tr:hover {
         { "time": "16:30", "plan": "樂天超市光復店", "note": "18:00 左右搭車回飯店放戰利品" },
         { "time": "19:10", "plan": "螞蟻家西面店", "note": "章魚牛腸蝦仁鍋，可分兩桌點不同辣度" },
         { "time": "20:15", "plan": "教保文庫釜山店", "note": "中央大路 658 號，逛約 45 分鐘後回飯店" }
+      ],
+      "routeStops": [
+        { "name": "松島海上纜車下站", "time": "10:00", "transit": "09:15 兩車出發（25～40 分）", "lat": 35.0764, "lng": 129.0235, "query": "Songdo Marine Cable Car Busan" },
+        { "name": "札嘎其市場", "time": "11:50", "transit": "兩車約 3～4 公里", "lat": 35.0966, "lng": 129.0306, "query": "Jagalchi Market Busan" },
+        { "name": "BIFF 廣場", "time": "13:40", "transit": "步行前往買堅果糖餅", "lat": 35.0987, "lng": 129.0289, "query": "BIFF Square Busan" },
+        { "name": "國際市場寢具街", "time": "14:00", "transit": "五福・藝珠寢具比價壓縮", "lat": 35.1008, "lng": 129.0286, "query": "오복침구 부산" },
+        { "name": "樂天超市光復店", "time": "16:30", "transit": "南浦洞採購後搭車回飯店", "lat": 35.0980, "lng": 129.0365, "query": "Lotte Mart Gwangbok Busan" },
+        { "name": "螞蟻家西面店", "time": "19:10", "transit": "章魚牛腸蝦仁鍋", "lat": 35.1543, "lng": 129.0577, "query": "개미집 서면" },
+        { "name": "教保文庫釜山店", "time": "20:15", "transit": "中央大路 658 號，逛約 45 分鐘", "lat": 35.1506, "lng": 129.0595, "query": "교보문고 부산점" }
       ],
       "links": [
         { "label": "纜車下站", "url": "https://www.google.com/maps/search/?api=1&query=Songdo+Marine+Cable+Car+Busan" },
@@ -1124,6 +1341,13 @@ tbody tr:hover {
         { "time": "17:00", "plan": "兩車前往廣安里", "note": "約 15～30 分鐘，先看海灘與大橋夜景" },
         { "time": "18:30", "plan": "VONS Chicken 海景炸雞", "note": "先點 3 份分享，餐後搭車回西面" }
       ],
+      "routeStops": [
+        { "name": "SOTA 套房西面出發", "time": "09:00", "transit": "兩車往機張（40～65 分）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "Skyline Luge 滑車場", "time": "10:00", "transit": "機張滑車 5 趟", "lat": 35.1912, "lng": 129.2134, "query": "Skyline Luge Busan" },
+        { "name": "明倫進士排骨海雲台店", "time": "13:00", "transit": "兩車往萇山站（15～25 分）", "lat": 35.1695, "lng": 129.1768, "query": "명륜진사갈비 해운대" },
+        { "name": "MOMOS 咖啡 Marine City", "time": "15:00", "transit": "兩車約 15～25 分，沿海散步", "lat": 35.1555, "lng": 129.1455, "query": "MOMOS Coffee Marine City Busan" },
+        { "name": "廣安里 VONS Chicken", "time": "18:30", "transit": "兩車約 15～30 分，海灘與大橋夜景", "lat": 35.1532, "lng": 129.1186, "query": "VONS Chicken Gwangalli Busan" }
+      ],
       "links": [
         { "label": "滑車場", "url": "https://www.google.com/maps/search/?api=1&query=Skyline+Luge+Busan" },
         { "label": "明倫進士", "url": "https://www.google.com/maps/search/?api=1&query=%EB%AA%85%EB%A5%9C%EC%A7%84%EC%82%AC%EA%B0%88%EB%B9%84+%ED%95%B4%EC%9A%B4%EB%8C%80" },
@@ -1159,6 +1383,15 @@ tbody tr:hover {
         { "time": "18:00", "plan": "沙上站集合", "note": "早到才逛 Apple Outlet，18:30 前往餐廳" },
         { "time": "18:45", "plan": "大蟹 1 番地紅蟹吃到飽", "note": "約 2 小時，餐後搭車返飯店整理行李" }
       ],
+      "routeStops": [
+        { "name": "SEA LIFE 水族館", "time": "10:00", "transit": "海雲台站 3/5 號出口步行 10 分", "lat": 35.1592, "lng": 129.1609, "query": "SEA LIFE Busan Aquarium" },
+        { "name": "海雲台市場尚國家", "time": "11:30", "transit": "市場輕食午餐", "lat": 35.1616, "lng": 129.1623, "query": "상국이네김밥 해운대" },
+        { "name": "BUSAN X the SKY", "time": "12:30", "transit": "BIG 3 第 2 站", "lat": 35.1600, "lng": 129.1694, "query": "BUSAN X the SKY" },
+        { "name": "尾浦站", "time": "13:50", "transit": "換票與膠囊列車報到", "lat": 35.1583, "lng": 129.1715, "query": "Blueline Park Mipo Station" },
+        { "name": "青沙浦站", "time": "14:30", "transit": "天空膠囊往青沙浦，再搭海岸列車回尾浦", "lat": 35.1619, "lng": 129.1918, "query": "Cheongsapo Station Blueline Park" },
+        { "name": "沙上 Apple Outlet", "time": "18:00", "transit": "2 號線中洞直達沙上（預留 90 分）", "lat": 35.1625, "lng": 128.9838, "query": "Apple Outlet Sasang Busan" },
+        { "name": "大蟹 1 番地紅蟹", "time": "18:45", "transit": "沙上站步行前往，約 2 小時", "lat": 35.1636, "lng": 128.9822, "query": "대게1번지 사상" }
+      ],
       "links": [
         { "label": "水族館", "url": "https://www.google.com/maps/search/?api=1&query=SEA+LIFE+Busan+Aquarium" },
         { "label": "尚國家", "url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%EA%B5%AD%EC%9D%B4%EB%84%A4%EA%B9%80%EB%B0%A5+%ED%95%B4%EC%9A%B4%EB%8C%80" },
@@ -1189,6 +1422,10 @@ tbody tr:hover {
         { "time": "08:00", "plan": "飯店門口集合出發", "note": "預約接送，目標 09:00 抵達國際航廈" },
         { "time": "12:00", "plan": "BX585 起飛", "note": "台灣時間 14:00 抵達高雄" }
       ],
+      "routeStops": [
+        { "name": "SOTA 套房釜山西面", "time": "08:00", "transit": "飯店門口集合、包車送機", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "金海國際機場", "time": "09:00", "transit": "目標 09:00 抵達，12:00 BX585 起飛", "lat": 35.1796, "lng": 128.9382, "query": "Gimhae International Airport" }
+      ],
       "links": [
         { "label": "金海機場國際航廈", "url": "https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport" }
       ],
@@ -1206,6 +1443,7 @@ tbody tr:hover {
   ]
 }
 </script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (() => {
   const trip = JSON.parse(document.getElementById("trip-data").textContent);
@@ -1229,8 +1467,17 @@ tbody tr:hover {
   let activeFilter = "all";
   let activeDial = "overview";
   let searchQuery = "";
+  const dayMaps = new Map();
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+
+  const buildGoogleRouteUrl = (stops) => {
+    if (!stops || stops.length < 2) return "";
+    const origin = encodeURIComponent(stops[0].lat + "," + stops[0].lng);
+    const dest = encodeURIComponent(stops[stops.length - 1].lat + "," + stops[stops.length - 1].lng);
+    const waypoints = stops.slice(1, -1).map((s) => s.lat + "," + s.lng).join("|");
+    return "https://www.google.com/maps/dir/?api=1&origin=" + origin + "&destination=" + dest + (waypoints ? "&waypoints=" + encodeURIComponent(waypoints) : "");
+  };
 
   const loadChecks = () => {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
@@ -1354,6 +1601,75 @@ tbody tr:hover {
     applyVisibility();
   };
 
+  const initDayMap = (day) => {
+    if (typeof L === "undefined" || !day.routeStops || !day.routeStops.length) return;
+    const container = document.getElementById("map-" + day.id);
+    if (!container || dayMaps.has(day.id)) return;
+
+    const map = L.map(container, { scrollWheelZoom: false });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO",
+      maxZoom: 19
+    }).addTo(map);
+
+    const latLngs = day.routeStops.map((s) => [s.lat, s.lng]);
+    L.polyline(latLngs, {
+      color: "#264653",
+      weight: 3,
+      opacity: 0.78,
+      dashArray: "6 6"
+    }).addTo(map);
+
+    const markers = day.routeStops.map((stop, idx) => {
+      const icon = L.divIcon({
+        className: "",
+        html: '<div class="map-pin-icon" data-pin="' + day.id + '-' + idx + '">' + (idx + 1) + '</div>',
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14]
+      });
+      const gUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stop.query);
+      const nUrl = "https://map.naver.com/p/search/" + encodeURIComponent(stop.query);
+      const popupHtml =
+        '<div class="popup-card">' +
+          '<strong>' + (idx + 1) + '. ' + esc(stop.name) + '</strong>' +
+          '<p>' + esc(stop.time) + ' · ' + esc(stop.transit) + '</p>' +
+          '<div class="popup-links">' +
+            '<a href="' + esc(gUrl) + '" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>' +
+            '<a href="' + esc(nUrl) + '" target="_blank" rel="noopener noreferrer">Naver 地圖 ↗</a>' +
+          '</div>' +
+        '</div>';
+      const marker = L.marker([stop.lat, stop.lng], { icon }).addTo(map).bindPopup(popupHtml);
+      marker.on("click", () => focusStop(day.id, idx, false));
+      return marker;
+    });
+
+    const bounds = L.latLngBounds(latLngs);
+    map.fitBounds(bounds, { padding: [32, 32] });
+
+    dayMaps.set(day.id, { map, markers, bounds });
+  };
+
+  const focusStop = (dayId, idx, moveMap) => {
+    const entry = dayMaps.get(dayId);
+    const listEl = document.getElementById("stops-" + dayId);
+    if (listEl) {
+      listEl.querySelectorAll(".map-stop-btn").forEach((b, i) => {
+        b.classList.toggle("is-active", i === idx);
+      });
+    }
+    document.querySelectorAll('[data-pin^="' + dayId + '-"]').forEach((el) => {
+      el.classList.toggle("is-active", el.getAttribute("data-pin") === dayId + "-" + idx);
+    });
+    if (entry && entry.markers[idx]) {
+      const m = entry.markers[idx];
+      if (moveMap) {
+        entry.map.flyTo(m.getLatLng(), Math.max(entry.map.getZoom(), 14), { duration: 0.55 });
+      }
+      m.openPopup();
+    }
+  };
+
   const renderContent = () => {
     const root = document.getElementById("content-root");
     const checks = loadChecks();
@@ -1399,6 +1715,31 @@ tbody tr:hover {
       '</section>';
 
     const daysHtml = trip.days.map((d) => {
+      const routeUrl = buildGoogleRouteUrl(d.routeStops);
+      const mapGuideHtml = d.routeStops && d.routeStops.length
+        ? '<div class="map-guide">' +
+            '<div class="map-guide-head">' +
+              '<h3 class="map-guide-title">每日地圖導覽｜' + esc(d.short) + ' 動線</h3>' +
+              '<div class="map-guide-actions">' +
+                (routeUrl ? '<a href="' + esc(routeUrl) + '" target="_blank" rel="noopener noreferrer">Google 地圖多點路線 ↗</a>' : '') +
+                '<button class="map-reset-btn" type="button" data-reset-map="' + esc(d.id) + '">全覽視野</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="map-guide-body">' +
+              '<div class="map-canvas" id="map-' + esc(d.id) + '"></div>' +
+              '<div class="map-stops" id="stops-' + esc(d.id) + '">' +
+                d.routeStops.map((s, idx) =>
+                  '<button class="map-stop-btn" type="button" data-day="' + esc(d.id) + '" data-stop-idx="' + idx + '">' +
+                    '<span class="map-stop-num">' + (idx + 1) + '</span>' +
+                    '<span><span class="map-stop-name">' + esc(s.name) + '</span><span class="map-stop-transit">' + esc(s.transit) + '</span></span>' +
+                    '<span class="map-stop-time">' + esc(s.time) + '</span>' +
+                  '</button>'
+                ).join("") +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        : "";
+
       const notesHtml = d.notes.length
         ? '<div class="notes-grid' + (d.notes.length === 1 ? ' single' : '') + '">' +
           d.notes.map((n) =>
@@ -1422,6 +1763,7 @@ tbody tr:hover {
             '</tbody></table>' +
           '</div>' +
           (d.links.length ? '<div class="link-strip">' + d.links.map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>').join("") + '</div>' : '') +
+          mapGuideHtml +
           notesHtml +
         '</section>'
       );
@@ -1442,6 +1784,27 @@ tbody tr:hover {
       '</section>';
 
     root.innerHTML = overviewHtml + daysHtml + phrasesHtml;
+
+    trip.days.forEach((d) => initDayMap(d));
+
+    root.querySelectorAll(".map-stop-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dayId = btn.getAttribute("data-day");
+        const idx = Number(btn.getAttribute("data-stop-idx"));
+        focusStop(dayId, idx, true);
+      });
+    });
+
+    root.querySelectorAll("[data-reset-map]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dayId = btn.getAttribute("data-reset-map");
+        const entry = dayMaps.get(dayId);
+        if (entry) {
+          entry.map.fitBounds(entry.bounds, { padding: [32, 32] });
+          entry.map.closePopup();
+        }
+      });
+    });
 
     root.querySelectorAll("input[data-check]").forEach((cb) => {
       cb.addEventListener("change", () => {
@@ -1478,7 +1841,16 @@ tbody tr:hover {
       const matchesSearch = !q || sec.textContent.toLowerCase().includes(q);
       const show = matchesFilter && matchesSearch;
       sec.hidden = !show;
-      if (show) visibleCount += 1;
+      if (show) {
+        visibleCount += 1;
+        const entry = dayMaps.get(id);
+        if (entry) {
+          setTimeout(() => {
+            entry.map.invalidateSize();
+            entry.map.fitBounds(entry.bounds, { padding: [32, 32] });
+          }, 60);
+        }
+      }
     });
     document.getElementById("empty-state").hidden = visibleCount > 0;
   };
