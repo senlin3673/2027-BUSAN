@@ -51,8 +51,8 @@
     },
     {
       "id": "prep-transfer",
-      "title": "預約送機與託運核對",
-      "detail": "預約 2/3 早上 08:00 送機，告知 8 人、行李件數及棉被袋數，核對託運額度。"
+      "title": "預約接送機包車與託運核對",
+      "detail": "預約 1/30 接機（金海→SOTA）與 2/3 早上 08:00 送機（SOTA→金海），皆為 8 人同車包車（單趟約 ₩170,000），告知行李件數及棉被袋數，核對託運額度。"
     }
   ],
   "tickets": {
@@ -78,19 +78,17 @@
       "short": "1/30",
       "weekday": "六",
       "title": "抵達釜山，入住西面",
-      "tldr": "金海換錢並備妥交通卡現金，行李多可至沙上站改叫 2 台計程車直達飯店，晚上吃密陽豬肉湯飯。",
+      "tldr": "金海換錢並備妥交通卡，20:10 由 8 人同車包車直達西面 SOTA（約 ₩170,000），放行李後吃密陽豬肉湯飯。",
       "routeFlow": [
-        { "label": "金海機場", "line": "lrt" },
-        { "label": "沙上站", "line": "line2" },
-        { "label": "西面", "line": "line1" },
-        { "label": "凡內谷 SOTA", "line": "walk" },
+        { "label": "金海機場", "line": "taxi" },
+        { "label": "SOTA 套房西面（8 人包車）", "line": "walk" },
         { "label": "密陽湯飯", "line": "" }
       ],
       "brief": {
         "depart": "12:30 小港集合 · 15:00 BX586",
-        "transit": "輕軌→2號線→1號線（或沙上叫 2 車 ₩26,000–32,000）",
+        "transit": "8 人同車包車直達飯店（約 ₩170,000）",
         "dining": "密陽血腸豬肉湯飯（₩10,000–12,000）",
-        "key": "換錢所營業至 21:00"
+        "key": "換錢所營業至 21:00 · 8 人同車包車"
       },
       "packList": ["護照與紙本訂位", "交通卡預備現金 ₩20,000", "k.ride 已綁卡", "220V 雙圓孔轉接頭"],
       "schedule": [
@@ -98,23 +96,22 @@
         { "time": "18:25", "plan": "抵達金海機場", "note": "入境、領行李後全員集合，確認當地時間（快 1 小時）", "tag": "必", "lines": [] },
         { "time": "19:30", "plan": "步行至輕軌機場站 Money Box 換韓元", "note": "1 樓 1 號出口附近（營業至 21:00）；每人拆 ₩20,000 現金儲值用", "tag": "票", "lines": ["lrt"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Money+Box+Gimhae+Airport" },
         { "time": "20:00", "plan": "購買與儲值交通卡", "note": "限用韓元現金儲值，建議先儲 ₩20,000，之後按需加值", "tag": "票", "lines": [] },
-        { "time": "20:10", "plan": "機場站 → 沙上 → 西面／凡內谷", "note": "輕軌往沙上轉 2 號線；若行李過多，可於沙上出站叫 2 台計程車直達飯店（約 25 分，兩車 ₩26,000–32,000）", "tag": "車", "lines": ["lrt", "line2", "line1"] },
-        { "time": "21:10", "plan": "抵達 SOTA 套房、辦理入住", "note": "凡內谷 6 號出口電梯步行 5–8 分鐘；先放行李再步行吃晚餐", "tag": "必", "lines": ["line1"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
+        { "time": "20:10", "plan": "8 人同車包車直達西面 SOTA", "note": "約 ₩170,000（8 人同車免搬行李轉乘地鐵，車程約 30–40 分）", "tag": "車", "lines": ["taxi"] },
+        { "time": "21:10", "plan": "抵達 SOTA 套房、辦理入住", "note": "先放行李再步行去吃晚餐（備案地鐵：沙上轉 2 號線至西面、1 號線凡內谷 6 號出口電梯）", "tag": "必", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
         { "time": "21:30", "plan": "密陽血腸豬肉湯飯", "note": "밀양순대돼지국밥；原湯不辣，辣醬自加，不吃血腸點純豬肉湯飯（₩10,000–12,000）", "tag": "食", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=%EB%B0%80%EC%96%91%EC%88%9C%EB%8C%80%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5+%EC%84%9C%EB%A9%B4" }
       ],
       "routeStops": [
         { "name": "金海國際機場", "time": "18:25", "transit": "入境集合", "lat": 35.1796, "lng": 128.9382, "query": "Gimhae International Airport" },
         { "name": "Money Box 機場站", "time": "19:30", "transit": "1 號出口附近換韓元、購交通卡", "lat": 35.1732, "lng": 128.9465, "query": "Money Box Gimhae Airport" },
-        { "name": "沙上站轉乘", "time": "20:10", "transit": "輕軌轉 2 號線（或叫 2 台計程車）", "lat": 35.1627, "lng": 128.9845, "query": "Sasang Station Busan" },
-        { "name": "SOTA 套房釜山西面", "time": "21:10", "transit": "凡內谷 6 號出口電梯步行 5–8 分", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "SOTA 套房釜山西面", "time": "20:10", "transit": "8 人同車包車直達飯店（約 ₩170,000）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
         { "name": "密陽血腸豬肉湯飯", "time": "21:30", "transit": "西面步行前往晚餐", "lat": 35.1558, "lng": 129.0575, "query": "밀양순대돼지국밥 서면" }
       ],
       "notes": [
         {
-          "heading": "帶大型行李時怎麼走",
+          "heading": "接機包車與備案交通",
           "body": [
-            "西面站步行至飯店約 12～18 分鐘。若行李多，在西面轉 1 號線往多大浦海水浴場，下一站凡內谷下車，找 6 號出口附近電梯，步行約 5～8 分鐘到飯店；或於沙上站直接改叫 2 台計程車直達門口。",
-            "換錢所目前公告每日 06:00～21:00。若班機延誤，先用預備韓元搭車，隔天再換錢。"
+            "去程金海機場直達 SOTA 套房採 8 人同車包車（約 ₩170,000），省去拖大型行李轉乘輕軌與地鐵的體力消耗。",
+            "換錢所目前公告每日 06:00～21:00。若班機延誤，先用預備韓元，隔天再換錢。"
           ]
         },
         {
@@ -308,7 +305,7 @@
       "short": "2/03",
       "weekday": "三",
       "title": "回程早晨",
-      "tldr": "前晚秤重確認棉被與行李件數，08:00 包車赴機場，先辦海關退稅單再去櫃台託運。",
+      "tldr": "前晚秤重確認棉被與行李件數，08:00 由 8 人同車包車赴機場（約 ₩170,000），先辦海關退稅單再去櫃台託運。",
       "routeFlow": [
         { "label": "SOTA 套房", "line": "taxi" },
         { "label": "金海機場（退稅→託運）", "line": "" },
@@ -316,7 +313,7 @@
       ],
       "brief": {
         "depart": "06:45 起床 · 08:00 包車出發",
-        "transit": "預約接送（目標 09:00 抵達航廈）",
+        "transit": "8 人同車包車送機（約 ₩170,000，09:00 抵達）",
         "dining": "飯店早餐（確認能否外帶）",
         "key": "12:00 BX585 起飛 · 液體/泡菜全託運"
       },
@@ -324,12 +321,12 @@
       "schedule": [
         { "time": "06:45", "plan": "起床、收好行李", "note": "前晚先秤重並清點大箱＋棉被袋數，確認飯店早餐開始時間", "tag": "必", "lines": [] },
         { "time": "07:00", "plan": "飯店早餐、退房", "note": "若供餐較晚，事先詢問能否外帶；檢查房內充電器與護照", "tag": "食", "lines": [] },
-        { "time": "08:00", "plan": "飯店門口集合出發", "note": "預約接送（11–12 人座或 2 台商務車），目標 09:00 抵達國際航廈", "tag": "車", "lines": ["taxi"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
+        { "time": "08:00", "plan": "飯店門口集合出發", "note": "預約 8 人同車包車送機（約 ₩170,000），目標 09:00 抵達國際航廈", "tag": "車", "lines": ["taxi"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=SOTA+Suite+Busan+Seomyeon" },
         { "time": "09:00", "plan": "金海機場退稅與託運", "note": "① 自助退稅機／海關蓋章 → ② BX585 櫃台託運（液體泡菜全託運）→ ③ 安檢後領退稅金", "tag": "票", "lines": [], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Gimhae+International+Airport" },
         { "time": "12:00", "plan": "BX585 起飛", "note": "台灣時間 14:00 抵達高雄小港機場", "tag": "必", "lines": [] }
       ],
       "routeStops": [
-        { "name": "SOTA 套房釜山西面", "time": "08:00", "transit": "飯店門口集合、包車送機", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
+        { "name": "SOTA 套房釜山西面", "time": "08:00", "transit": "飯店門口集合、8 人同車包車送機（約 ₩170,000）", "lat": 35.1502, "lng": 129.0593, "query": "SOTA Suite Busan Seomyeon" },
         { "name": "金海國際機場", "time": "09:00", "transit": "目標 09:00 抵達，12:00 BX585 起飛", "lat": 35.1796, "lng": 128.9382, "query": "Gimhae International Airport" }
       ],
       "notes": []
