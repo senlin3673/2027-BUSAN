@@ -693,6 +693,10 @@ tbody tr:hover {
   z-index: 1;
 }
 
+.map-canvas .leaflet-tile-pane {
+  filter: sepia(0.16) saturate(0.85) brightness(1.01);
+}
+
 .map-stops {
   display: flex;
   flex-direction: column;
@@ -1616,8 +1620,8 @@ tbody tr:hover {
     if (!container || dayMaps.has(day.id)) return;
 
     const map = L.map(container, { scrollWheelZoom: false });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: "&copy; OpenStreetMap &copy; CARTO",
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap",
       maxZoom: 19
     }).addTo(map);
 
