@@ -2418,6 +2418,7 @@ tbody td {
           trip.restaurants.map((r) => {
             const isPriority = r.tag.includes("預約") || r.tag.includes("主選") || r.tag.includes("訂位");
             const naverUrl = "https://map.naver.com/p/search/" + encodeURIComponent(r.krName);
+            const kakaoUrl = "https://map.kakao.com/link/search/" + encodeURIComponent(r.krName);
             return (
               '<article class="dining-card' + (isPriority ? ' is-priority' : '') + '">' +
                 '<div class="dining-top"><span class="dining-day">' + esc(r.day) + ' · ' + esc(r.area) + '</span><span class="dining-tag">' + esc(r.tag) + '</span></div>' +
@@ -2432,8 +2433,9 @@ tbody td {
                 '<p class="dining-note">' + esc(r.note) + '</p>' +
                 '<div class="dining-foot">' +
                   '<div class="dining-links">' +
-                    '<a href="' + esc(r.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google 地圖 ↗</a>' +
-                    '<a href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer">Naver 地圖 ↗</a>' +
+                    '<a href="' + esc(r.mapUrl) + '" target="_blank" rel="noopener noreferrer">Google ↗</a>' +
+                    '<a href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer">Naver ↗</a>' +
+                    '<a href="' + esc(kakaoUrl) + '" target="_blank" rel="noopener noreferrer">KakaoMap ↗</a>' +
                   '</div>' +
                   '<button class="copy-btn" type="button" data-copy="' + esc(r.krName) + '">複製韓文店名</button>' +
                 '</div>' +
